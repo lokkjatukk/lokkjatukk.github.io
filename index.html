@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fondid/fondid.css">
-<link rel="stylesheet" href="stiil.css?v=8430e275">
+<link rel="stylesheet" href="stiil.css?v=8e27b360">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HairSalon", "name": "Lokk ja Tukk", "legalName": "Lokk ja Tukk OÜ", "url": "https://lokkjatukk.github.io/", "image": "https://lokkjatukk.github.io/pildid/og.png", "logo": "https://lokkjatukk.github.io/pildid/logo.svg", "telephone": "+37253006018", "address": {"@type": "PostalAddress", "streetAddress": "Riia tn 11", "addressLocality": "Tartu", "postalCode": "51010", "addressCountry": "EE"}, "paymentAccepted": "Sularaha, Pangakaart, Apple Pay, Google Pay, Pangaülekanne", "currenciesAccepted": "EUR"}</script>
 </head>
 <body>
@@ -58,7 +58,7 @@
     <span class="silt">Teenused</span>
     <h2>Teenused ja hinnad</h2>
     <p class="ava">Vali broneerides teenus, siis näed kohe selle kestust ja vabu aegu.</p>
-    <ul class="teenused"><li class="teenus"><span class="ring"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="17.5" r="3"/><circle cx="17.5" cy="17.5" r="3"/><path d="M8.6 15.4 19 4M15.4 15.4 5 4"/></svg></span><h3>Meeste juukselõikus</h3><p>Kääride või masinaga, koos viimistlusega.</p><div class="rida"><span class="kestus"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>30 min</span><span class="hind">XX €</span></div></li><li class="teenus"><span class="ring"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="17.5" r="3"/><circle cx="17.5" cy="17.5" r="3"/><path d="M8.6 15.4 19 4M15.4 15.4 5 4"/></svg></span><h3>Meeste juukselõikus + vuntsid ja habe</h3><p>Juukselõikus 30 min, vuntsid ja habe 20 min.</p><div class="rida"><span class="kestus"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>50 min</span><span class="hind">XX €</span></div></li><li class="teenus"><span class="ring"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="17.5" r="3"/><circle cx="17.5" cy="17.5" r="3"/><path d="M8.6 15.4 19 4M15.4 15.4 5 4"/></svg></span><h3>Lastelõikus (kuni 12 a)</h3><div class="rida"><span class="kestus"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>30 min</span><span class="hind">XX €</span></div></li></ul>
+    <ul class="teenused"><li class="teenus" data-id="meeste-loikus"><span class="ring"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="17.5" r="3"/><circle cx="17.5" cy="17.5" r="3"/><path d="M8.6 15.4 19 4M15.4 15.4 5 4"/></svg></span><h3>Meeste juukselõikus</h3><p>Kääride või masinaga, koos viimistlusega.</p><div class="rida"><span class="kestus"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>30 min</span><span class="hind">hind täpsustamisel</span></div></li><li class="teenus" data-id="meeste-loikus-habe"><span class="ring"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="17.5" r="3"/><circle cx="17.5" cy="17.5" r="3"/><path d="M8.6 15.4 19 4M15.4 15.4 5 4"/></svg></span><h3>Meeste juukselõikus + vuntsid ja habe</h3><p>Juukselõikus 30 min, vuntsid ja habe 20 min.</p><div class="rida"><span class="kestus"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>50 min</span><span class="hind">hind täpsustamisel</span></div></li><li class="teenus" data-id="laste-loikus"><span class="ring"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="17.5" r="3"/><circle cx="17.5" cy="17.5" r="3"/><path d="M8.6 15.4 19 4M15.4 15.4 5 4"/></svg></span><h3>Lastelõikus (kuni 12 a)</h3><div class="rida"><span class="kestus"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>30 min</span><span class="hind">hind täpsustamisel</span></div></li></ul>
     <p class="markus">Täpse hinna ütleb juuksur enne töö algust.</p>
   </div>
 </section>
@@ -136,8 +136,15 @@
   <a class="nupp vali" href="tel:+37253006018"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.5 4-2 1.3a11 11 0 0 0 6.5 6.5l1.3-2 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>Helista</a>
 </div>
 <script>(function () {
+  window.addEventListener('error', function (e) {
+    var el = document.getElementById('tooaeg');
+    var api = window.LT_API || (el && el.dataset.api);
+    if (!api || window.LT_VIGA) return;
+    window.LT_VIGA = true;
+    fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: 'viga', koht: 'avaleht', tekst: (e.error && e.error.stack) || e.message, seade: navigator.userAgent }) }).catch(function () {});
+  });
   var el = document.getElementById('tooaeg');
-  var api = (el && el.dataset.api) || window.LT_API;
+  var api = window.LT_API || (el && el.dataset.api);
   if (!el || !api) return;
   var NP = { E: 'Esmaspäev', T: 'Teisipäev', K: 'Kolmapäev', N: 'Neljapäev', R: 'Reede', L: 'Laupäev', P: 'Pühapäev' };
   fetch(api + '?a=tooaeg&paevi=7').then(function (r) { return r.json(); }).then(function (r) {
@@ -149,6 +156,24 @@
     }).join('');
     el.innerHTML = '<p><strong>Lahtiolekuajad järgmisel 7 päeval</strong></p><ul class="ajad">' + read + '</ul>' +
       '<p>Vabad ajad näed broneerimislehelt.</p>';
+  }).catch(function () {});
+  fetch(api + '?a=seaded').then(function (r) { return r.json(); }).then(function (r) {
+    var ul = document.querySelector('.teenused');
+    if (!r.ok || !r.teenused.length || !ul) return;
+    var vanad = {};
+    Array.prototype.forEach.call(ul.children, function (li) { vanad[li.dataset.id] = li; });
+    var uued = r.teenused.map(function (t) {
+      var li = (vanad[t.id] || ul.children[0]).cloneNode(true);
+      var kirjeldus = li.querySelector('p');
+      if (!vanad[t.id] && kirjeldus) kirjeldus.remove();
+      li.dataset.id = t.id;
+      li.querySelector('h3').textContent = t.nimi;
+      li.querySelector('.kestus').lastChild.textContent = t.kestus;
+      li.querySelector('.hind').textContent = t.hind;
+      return li;
+    });
+    ul.textContent = '';
+    uued.forEach(function (li) { ul.appendChild(li); });
   }).catch(function () {});
 })();</script>
 </body>

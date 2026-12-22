@@ -1,0 +1,33 @@
+{
+  "id": "/heli/",
+  "name": "Lokk ja Tukk: Heli",
+  "short_name": "Lokk ja Tukk",
+  "description": "Kliendid, tööajad ja hinnad ühes kohas.",
+  "lang": "et",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F2",
+  "theme_color": "#694C3E",
+  "icons": [
+    {
+      "src": "ikoon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ikoon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ikoon-mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
