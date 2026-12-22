@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broneeri aeg — Lokk ja Tukk</title>
+<meta name="description" content="Broneeri aeg: Lokk ja Tukk, Riia tn 11, 51010 Tartu.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://lokkjatukk.github.io/broneeri/">
+<link rel="icon" href="../pildid/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FAF7F2">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="et_EE">
+<meta property="og:site_name" content="Lokk ja Tukk">
+<meta property="og:title" content="Broneeri aeg — Lokk ja Tukk">
+<meta property="og:description" content="Broneeri aeg: Lokk ja Tukk, Riia tn 11, 51010 Tartu.">
+<meta property="og:url" content="https://lokkjatukk.github.io/broneeri/">
+<meta property="og:image" content="https://lokkjatukk.github.io/pildid/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../fondid/fondid.css">
+<link rel="stylesheet" href="../stiil.css?v=8430e275">
+
+</head>
+<body>
+<div class="mustand">MUSTAND: teenused, hinnad ja tutvustus on näidised. Heli täpsustab need enne avamist.</div>
+<header class="pais">
+  <div class="sisu">
+    <a class="logo" href="../"><img src="../pildid/logo-nagu.svg" alt="" width="36" height="44"><span>Lokk ja Tukk</span></a>
+    <nav class="menuu" aria-label="Peamenüü"><a class="nupp vali vaike" href="tel:+37253006018"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.5 4-2 1.3a11 11 0 0 0 6.5 6.5l1.3-2 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>Helista</a></nav>
+  </div>
+</header>
+<main class="broneeri" id="broneeri">
+  <span class="silt">Lokk ja Tukk</span>
+  <h1>Broneeri aeg</h1>
+  <p class="juhatus">Vali teenus ja sobiv aeg. Maksad salongis pärast teenust. Aja muutmine ja tühistamine on tasuta.</p>
+  <section class="samm" id="haldus" hidden></section>
+  <section class="samm" id="samm-teenus">
+    <h2><span class="nr">1</span><span id="pealkiri-teenus">Vali teenus</span></h2>
+    <div class="valikud" id="teenused"></div>
+  </section>
+  <section class="samm" id="samm-aeg" hidden>
+    <h2><span class="nr">2</span>Vali aeg</h2>
+    <div class="paevad" id="paevad"></div>
+    <button type="button" class="nupp vali vaike" id="veel" hidden>Näita järgmisi päevi →</button>
+    <div id="ajad" aria-live="polite"></div>
+  </section>
+  <section class="samm" id="samm-andmed" hidden>
+    <h2><span class="nr">3</span>Sinu andmed</h2>
+    <div class="kokkuvote" id="kokkuvote"></div>
+    <form id="vorm">
+      <label><span class="lt">Nimi</span><input name="nimi" autocomplete="name" required minlength="2" maxlength="80"></label>
+      <label><span class="lt">Telefon</span><input name="telefon" type="tel" autocomplete="tel" required maxlength="20" placeholder="+372 5123 4567"></label>
+      <label><span class="lt">E-post</span><input name="epost" type="email" autocomplete="email" required maxlength="120"></label>
+      <label><span class="lt">Märkus <i>(ei ole kohustuslik)</i></span><textarea name="markus" rows="3" maxlength="500"></textarea></label>
+      <div class="peidus" aria-hidden="true"><label>Veebileht<input name="veebileht" tabindex="-1" autocomplete="off"></label></div>
+      <p class="vaike">Kinnitus ja meeldetuletus tulevad e-postile. Andmeid kasutame ainult broneeringu jaoks (<a href="../privaatsus/">privaatsus</a>).</p>
+      <button class="nupp" id="kinnita" type="submit">Kinnita broneering</button>
+    </form>
+  </section>
+  <div id="teade" class="teade" role="status" aria-live="polite" hidden></div>
+  <section class="samm" id="tulemus" hidden></section>
+</main>
+<footer class="bjalus">Lokk ja Tukk OÜ · Riia tn 11, 51010 Tartu · <a href="tel:+37253006018">+372 5300 6018</a></footer>
+
+<script>window.LT = {"api": "https://script.google.com/macros/s/AKfycbxL1hQl5F2WRS0mTk5WYgkLyUNgHflsNyqZ1_pLPwyAg6061itFwgZqEcvAC9q4lyBW/exec", "nimi": "Lokk ja Tukk", "telefon": "+372 5300 6018", "aadress": "Riia tn 11, 51010 Tartu", "avaleht": "../", "uusUrl": "./", "teenused": [{"id": "meeste-loikus", "nimi": "Meeste juukselõikus", "kestus": "30 min", "hind": "XX €"}, {"id": "meeste-loikus-habe", "nimi": "Meeste juukselõikus + vuntsid ja habe", "kestus": "50 min", "hind": "XX €"}, {"id": "laste-loikus", "nimi": "Lastelõikus (kuni 12 a)", "kestus": "30 min", "hind": "XX €"}], "ikoonid": {"kell": "<svg class=\"ikoon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/><\/svg>", "kalender": "<svg class=\"ikoon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2.5\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/><\/svg>"}};</script>
+<script>
+/* Lokk ja Tukk broneerimisleht. build.py paneb selle faili lehtede sisse.
+   Töötab kahes kohas:
+   1) kodulehel docs/broneeri/: LT.api on skripti /exec aadress, päringud käivad fetch-iga;
+   2) skripti enda lehel (apps-script/Leht.html): LT.api on tühi, päringud käivad google.script.run kaudu.
+   Leht ei salvesta brauserisse midagi (küpsiseid ega localStorage'it ei ole). */
+(function () {
+  'use strict';
+  var LT = window.LT || {};
+  var PARAM = {};
+  var lisatud = LT.params;
+  if (lisatud && typeof lisatud === 'object') {
+    PARAM = lisatud;
+  } else {
+    new URLSearchParams(location.search).forEach(function (v, k) {
+      PARAM[k] = v;
+    });
+  }
+  var KUUD = ['jaan', 'veebr', 'märts', 'apr', 'mai', 'juuni', 'juuli', 'aug', 'sept', 'okt', 'nov', 'dets'];
+  var juur = document.getElementById('broneeri');
+  var olek = { teenus: null, paevad: [], jargmine: null, paev: null, aeg: null, asendab: null, isik: null, laeb: false };
+
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+
+  function ikoon(nimi) {
+    return LT.ikoonid && LT.ikoonid[nimi] ? LT.ikoonid[nimi] : '';
+  }
+
+  function api(k) {
+    if (!LT.api) {
+      return new Promise(function (ok, viga) {
+        google.script.run.withSuccessHandler(ok).withFailureHandler(viga).api(k);
+      });
+    }
+    var get = k.a === 'seaded' || k.a === 'ajad' || k.a === 'broneering';
+    var url = LT.api;
+    var valikud = {};
+    if (get) {
+      url += '?' + new URLSearchParams(k).toString();
+    } else {
+      // text/plain: brauser ei tee eelpäringut (Apps Script ei vasta OPTIONS-päringule).
+      valikud = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(k) };
+    }
+    return fetch(url, valikud).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
+  function yhenduseViga() {
+    teade('Ühendus ei õnnestunud. Kontrolli internetiühendust ja proovi uuesti. Võid ka helistada: ' +
+      '<a href="tel:' + esc(LT.telefon.replace(/\s/g, '')) + '">' + esc(LT.telefon) + '</a>.', 'viga');
+  }
+
+  function teade(html, liik) {
+    var el = document.getElementById('teade');
+    el.className = 'teade' + (liik ? ' ' + liik : '');
+    el.innerHTML = html || '';
+    el.hidden = !html;
+    if (html && liik === 'viga') el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  function teenus(id) {
+    for (var i = 0; i < LT.teenused.length; i++) if (LT.teenused[i].id === id) return LT.teenused[i];
+    return null;
+  }
+
+  function kuupaev(kp) {
+    var o = kp.split('-');
+    return Number(o[2]) + '. ' + KUUD[Number(o[1]) - 1];
+  }
+
+  /* ---------- 1. Teenus ---------- */
+  function naitaTeenused() {
+    var html = LT.teenused.map(function (t) {
+      var valitud = olek.teenus && olek.teenus.id === t.id;
+      return '<button type="button" class="valik teenusvalik" data-teenus="' + esc(t.id) + '" aria-pressed="' + valitud + '">' +
+        '<span class="nimi">' + esc(t.nimi) + '</span>' +
+        '<span class="lisa"><span class="kestus">' + ikoon('kell') + esc(t.kestus) + '</span><span class="hind">' + esc(t.hind) + '</span></span>' +
+        '</button>';
+    }).join('');
+    document.getElementById('teenused').innerHTML = html;
+  }
+
+  function valiTeenus(id) {
+    var t = teenus(id);
+    if (!t) return;
+    olek.teenus = t;
+    olek.paev = null;
+    olek.aeg = null;
+    naitaTeenused();
+    document.getElementById('samm-aeg').hidden = false;
+    document.getElementById('samm-andmed').hidden = true;
+    teade('');
+    olek.paevad = [];
+    olek.keri = true;
+    laePaevad(null);
+    document.getElementById('samm-aeg').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  /* ---------- 2. Päev ja aeg ---------- */
+  function laePaevad(alates, jatka) {
+    if (olek.laeb) return;
+    olek.laeb = true;
+    var teenuseId = olek.teenus.id;
+    if (!jatka) document.getElementById('ajad').innerHTML = '<p class="ootan">Otsin vabu aegu…</p>';
+    document.getElementById('veel').hidden = true;
+    var k = { a: 'ajad', teenus: teenuseId, paevi: 14 };
+    if (alates) k.alates = alates;
+    if (olek.asendab) {
+      k.id = olek.asendab.id;
+      k.t = olek.asendab.t;
+    }
+    api(k).then(function (r) {
+      olek.laeb = false;
+      if (!olek.teenus || olek.teenus.id !== teenuseId) return; // vahepeal valiti teine teenus
+      if (!r.ok) return teade(esc(r.viga), 'viga');
+      olek.paevad = jatka ? olek.paevad.concat(r.paevad) : r.paevad;
+      olek.jargmine = r.jargmine;
+      var vabu = r.paevad.some(function (p) {
+        return p.ajad.length > 0;
+      });
+      // Kui kahe nädala jooksul vaba aega ei ole, otsi automaatselt edasi.
+      if (!vabu && r.jargmine && olek.paevad.length < 100) return laePaevad(r.jargmine, true);
+      if (!olek.paev) {
+        for (var i = 0; i < olek.paevad.length; i++) {
+          if (olek.paevad[i].ajad.length) {
+            olek.paev = olek.paevad[i].kuupaev;
+            break;
+          }
+        }
+      }
+      naitaPaevad();
+      if (olek.keri) {
+        // Kerin uuesti, kui ajad on näha: enne laadimist võis leht olla liiga lühike.
+        olek.keri = false;
+        document.getElementById('samm-aeg').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
+    }, function () {
+      olek.laeb = false;
+      document.getElementById('ajad').innerHTML = '';
+      yhenduseViga();
+    });
+  }
+
+  function naitaPaevad() {
+    var paevad = document.getElementById('paevad');
+    paevad.innerHTML = olek.paevad.map(function (p) {
+      var vaba = p.ajad.length > 0;
+      var o = p.kuupaev.split('-');
+      return '<button type="button" class="paev" data-paev="' + p.kuupaev + '" aria-pressed="' + (olek.paev === p.kuupaev) + '"' +
+        (vaba ? '' : ' disabled') + ' aria-label="' + esc(p.nadalapaev + ' ' + kuupaev(p.kuupaev) + (vaba ? ', ' + p.ajad.length + ' vaba aega' : ', vabu aegu ei ole')) + '">' +
+        '<span class="np">' + esc(p.nadalapaev) + '</span><span class="nr">' + Number(o[2]) + '</span><span class="kuu">' + KUUD[Number(o[1]) - 1] + '</span>' +
+        '</button>';
+    }).join('');
+    document.getElementById('veel').hidden = !olek.jargmine;
+    var valitud = paevad.querySelector('[aria-pressed="true"]');
+    if (valitud) valitud.scrollIntoView({ block: 'nearest', inline: 'center' });
+    naitaAjad();
+  }
+
+  function naitaAjad() {
+    var el = document.getElementById('ajad');
+    var paev = null;
+    for (var i = 0; i < olek.paevad.length; i++) if (olek.paevad[i].kuupaev === olek.paev) paev = olek.paevad[i];
+    if (!paev) {
+      el.innerHTML = olek.paevad.length
+        ? '<p class="ootan">Järgmise 90 päeva jooksul vabu aegu ei leitud. Helista: <a href="tel:' + esc(LT.telefon.replace(/\s/g, '')) + '">' + esc(LT.telefon) + '</a>.</p>'
+        : '';
+      return;
+    }
+    el.innerHTML = '<h3 class="paevapealkiri">' + esc(paev.nadalapaev === 'P' ? 'Pühapäev' : paevaNimi(paev.nadalapaev)) + ', ' + kuupaev(paev.kuupaev) + '</h3>' +
+      '<div class="kellad">' + paev.ajad.map(function (a) {
+        return '<button type="button" class="kell" data-aeg="' + a.algus + '" aria-pressed="' + (olek.aeg && olek.aeg.algus === a.algus) + '">' + esc(a.kell) + '</button>';
+      }).join('') + '</div>';
+  }
+
+  function paevaNimi(t) {
+    return { E: 'Esmaspäev', T: 'Teisipäev', K: 'Kolmapäev', N: 'Neljapäev', R: 'Reede', L: 'Laupäev', P: 'Pühapäev' }[t] || t;
+  }
+
+  function valiAeg(algus) {
+    var paev;
+    for (var i = 0; i < olek.paevad.length; i++) if (olek.paevad[i].kuupaev === olek.paev) paev = olek.paevad[i];
+    var aeg = null;
+    paev.ajad.forEach(function (a) {
+      if (a.algus === algus) aeg = a;
+    });
+    if (!aeg) return;
+    olek.aeg = { algus: aeg.algus, kell: aeg.kell, paev: paev };
+    naitaAjad();
+    naitaVorm();
+  }
+
+  /* ---------- 3. Andmed ---------- */
+  function naitaVorm() {
+    var t = olek.teenus;
+    var a = olek.aeg;
+    document.getElementById('kokkuvote').innerHTML =
+      '<div><strong>' + esc(t.nimi) + '</strong><br>' + esc(paevaNimi(a.paev.nadalapaev)) + ', ' + kuupaev(a.paev.kuupaev) + ' kell ' + esc(a.kell) +
+      '</div><div class="hind">' + esc(t.hind) + '</div>';
+    var samm = document.getElementById('samm-andmed');
+    samm.hidden = false;
+    if (olek.isik) {
+      var v = document.getElementById('vorm');
+      ['nimi', 'telefon', 'epost'].forEach(function (k) {
+        if (!v.elements[k].value) v.elements[k].value = olek.isik[k] || '';
+      });
+    }
+    document.getElementById('kinnita').textContent = olek.asendab ? 'Kinnita uus aeg' : 'Kinnita broneering';
+    samm.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  function saada(ev) {
+    ev.preventDefault();
+    var v = ev.target;
+    var nupp = document.getElementById('kinnita');
+    if (nupp.disabled) return;
+    var k = {
+      a: 'broneeri',
+      teenus: olek.teenus.id,
+      algus: olek.aeg.algus,
+      nimi: v.elements.nimi.value,
+      telefon: v.elements.telefon.value,
+      epost: v.elements.epost.value,
+      markus: v.elements.markus.value,
+      veebileht: v.elements.veebileht.value,
+    };
+    if (olek.asendab) k.asendab = olek.asendab;
+    nupp.disabled = true;
+    var tekst = nupp.textContent;
+    nupp.textContent = 'Salvestan…';
+    teade('');
+    api(k).then(function (r) {
+      nupp.disabled = false;
+      nupp.textContent = tekst;
+      if (r.ok) return naitaValmis(r);
+      teade(esc(r.viga), 'viga');
+      if (r.kinni) {
+        olek.aeg = null;
+        document.getElementById('samm-andmed').hidden = true;
+        olek.paevad = [];
+        laePaevad(olek.paev, false);
+      }
+    }, function () {
+      nupp.disabled = false;
+      nupp.textContent = tekst;
+      yhenduseViga();
+    });
+  }
+
+  function kalendriLink(r) {
+    function utc(ms) {
+      return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    }
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(LT.nimi + ': ' + r.teenus) +
+      '&dates=' + utc(r.algus) + '/' + utc(r.lopp) + '&location=' + encodeURIComponent(LT.aadress);
+  }
+
+  function naitaValmis(r) {
+    document.getElementById('samm-teenus').hidden = true;
+    document.getElementById('samm-aeg').hidden = true;
+    document.getElementById('samm-andmed').hidden = true;
+    var h = document.getElementById('haldus');
+    if (h) h.hidden = true;
+    var el = document.getElementById('tulemus');
+    el.hidden = false;
+    el.innerHTML =
+      '<div class="ring">' + ikoon('kalender') + '</div>' +
+      '<h2>' + (r.muudetud ? 'Aeg on muudetud!' : 'Aeg on broneeritud!') + '</h2>' +
+      '<p class="suur">' + esc(r.aegTekstina) + '</p>' +
+      '<p>' + esc(r.teenus) + ' · ' + esc(LT.aadress) + '</p>' +
+      '<p>Saatsime kinnituse aadressile <strong>' + esc(r.epost) + '</strong>. Kirjas on link, millega saad aega muuta või tühistada. Kui kirja ei tule, vaata rämpsposti kausta.</p>' +
+      '<p>Maksad salongis pärast teenust.</p>' +
+      '<div class="nupurida"><a class="nupp" href="' + esc(kalendriLink(r)) + '" target="_blank" rel="noopener">' + ikoon('kalender') + 'Lisa kalendrisse</a>' +
+      (LT.avaleht ? '<a class="nupp vali" href="' + esc(LT.avaleht) + '">Avalehele</a>' : '') + '</div>';
+    el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  /* ---------- Muuda või tühista (link kinnituskirjast) ---------- */
+  function halda() {
+    var h = document.getElementById('haldus');
+    h.hidden = false;
+    h.innerHTML = '<p class="ootan">Otsin sinu broneeringut…</p>';
+    document.getElementById('samm-teenus').hidden = true;
+    api({ a: 'broneering', id: PARAM.id, t: PARAM.t }).then(function (r) {
+      if (!r.ok) {
+        h.innerHTML = '<h2>Broneeringut ei leitud</h2><p>' + esc(r.viga) + '</p>' + uueNupp();
+        return;
+      }
+      if (r.moodas) {
+        h.innerHTML = '<h2>See aeg on möödas</h2><p>' + esc((r.teenuseNimi ? r.teenuseNimi + ', ' : '') + r.aegTekstina) + '.</p>' + uueNupp();
+        return;
+      }
+      olek.isik = { nimi: r.nimi, telefon: r.telefon, epost: r.epost };
+      h.innerHTML =
+        '<span class="silt">Sinu broneering</span>' +
+        '<h2>' + esc(r.teenuseNimi || 'Sinu aeg') + '</h2>' +
+        '<p class="suur">' + esc(r.aegTekstina) + '</p>' +
+        '<p>' + esc(LT.aadress) + '</p>' +
+        '<div class="nupurida" id="halda-nupud"><button type="button" class="nupp" id="muuda">' + ikoon('kalender') + 'Muuda aega</button>' +
+        '<button type="button" class="nupp vali" id="tyhista">Tühista aeg</button></div>' +
+        '<div class="kinnitus" id="kinnitus" hidden><p><strong>Kas tühistan selle aja?</strong> Tühistamine on tasuta.</p>' +
+        '<div class="nupurida"><button type="button" class="nupp" id="jah">Jah, tühista</button><button type="button" class="nupp vali" id="ei">Ei</button></div></div>';
+      document.getElementById('muuda').onclick = function () {
+        olek.asendab = { id: PARAM.id, t: PARAM.t };
+        document.getElementById('samm-teenus').hidden = false;
+        document.getElementById('pealkiri-teenus').textContent = 'Vali teenus ja uus aeg';
+        // Teenus võib olla hinnakirjast kadunud: siis valib klient uue.
+        if (teenus(r.teenus)) valiTeenus(r.teenus);
+        else document.getElementById('samm-teenus').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      };
+      document.getElementById('tyhista').onclick = function () {
+        document.getElementById('halda-nupud').hidden = true;
+        document.getElementById('kinnitus').hidden = false;
+      };
+      document.getElementById('ei').onclick = function () {
+        document.getElementById('halda-nupud').hidden = false;
+        document.getElementById('kinnitus').hidden = true;
+      };
+      document.getElementById('jah').onclick = function () {
+        var nupp = this;
+        nupp.disabled = true;
+        nupp.textContent = 'Tühistan…';
+        api({ a: 'tyhista', id: PARAM.id, t: PARAM.t }).then(function (t) {
+          if (!t.ok) {
+            nupp.disabled = false;
+            nupp.textContent = 'Jah, tühista';
+            return teade(esc(t.viga), 'viga');
+          }
+          h.innerHTML = '<div class="ring">' + ikoon('kalender') + '</div><h2>Aeg on tühistatud</h2><p>' + esc(t.aegTekstina) +
+            '. Saatsime kinnituse ka e-postile.</p>' + uueNupp();
+        }, function () {
+          nupp.disabled = false;
+          nupp.textContent = 'Jah, tühista';
+          yhenduseViga();
+        });
+      };
+    }, function () {
+      h.innerHTML = '';
+      yhenduseViga();
+    });
+  }
+
+  function uueNupp() {
+    return '<div class="nupurida"><a class="nupp" href="' + esc(LT.uusUrl || '?') + '">' + ikoon('kalender') + 'Broneeri uus aeg</a></div>';
+  }
+
+  /* ---------- Käivitus ---------- */
+  juur.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b || b.disabled) return;
+    if (b.dataset.teenus) valiTeenus(b.dataset.teenus);
+    else if (b.dataset.paev) {
+      olek.paev = b.dataset.paev;
+      olek.aeg = null;
+      document.getElementById('samm-andmed').hidden = true;
+      naitaPaevad();
+    } else if (b.dataset.aeg) valiAeg(Number(b.dataset.aeg));
+    else if (b.id === 'veel' && olek.jargmine) laePaevad(olek.jargmine, true);
+  });
+  document.getElementById('vorm').addEventListener('submit', saada);
+
+  naitaTeenused();
+  if (PARAM.id && PARAM.t) {
+    halda();
+  } else if (PARAM.teenus && teenus(PARAM.teenus)) {
+    valiTeenus(PARAM.teenus);
+  }
+})();
+</script>
+</body>
+</html>
