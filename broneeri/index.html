@@ -67,22 +67,15 @@
 <script>window.LT = {"api": "https://script.google.com/macros/s/AKfycbxL1hQl5F2WRS0mTk5WYgkLyUNgHflsNyqZ1_pLPwyAg6061itFwgZqEcvAC9q4lyBW/exec", "nimi": "Lokk ja Tukk", "telefon": "+372 5300 6018", "aadress": "Riia tn 11, 51010 Tartu", "avaleht": "../", "uusUrl": "./", "teenused": [{"id": "meeste-loikus", "nimi": "Meeste juukselõikus", "kestus": "30 min", "hind": "hind täpsustamisel"}, {"id": "meeste-loikus-habe", "nimi": "Meeste juukselõikus + vuntsid ja habe", "kestus": "50 min", "hind": "hind täpsustamisel"}, {"id": "laste-loikus", "nimi": "Lastelõikus (kuni 12 a)", "kestus": "30 min", "hind": "hind täpsustamisel"}], "ikoonid": {"kell": "<svg class=\"ikoon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/><\/svg>", "kalender": "<svg class=\"ikoon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2.5\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/><\/svg>"}};</script>
 <script>
 /* Lokk ja Tukk broneerimisleht. build.py paneb selle faili lehtede sisse.
-   Töötab kahes kohas:
-   1) kodulehel docs/broneeri/: LT.api on skripti /exec aadress, päringud käivad fetch-iga;
-   2) skripti enda lehel (apps-script/Leht.html): LT.api on tühi, päringud käivad google.script.run kaudu.
+   LT.api on skripti /exec aadress, päringud käivad fetch-iga.
    Leht ei salvesta brauserisse midagi (küpsiseid ega localStorage'it ei ole). */
 (function () {
   'use strict';
   var LT = window.LT || {};
   var PARAM = {};
-  var lisatud = LT.params;
-  if (lisatud && typeof lisatud === 'object') {
-    PARAM = lisatud;
-  } else {
-    new URLSearchParams(location.search).forEach(function (v, k) {
-      PARAM[k] = v;
-    });
-  }
+  new URLSearchParams(location.search).forEach(function (v, k) {
+    PARAM[k] = v;
+  });
   var KUUD = ['jaan', 'veebr', 'märts', 'apr', 'mai', 'juuni', 'juuli', 'aug', 'sept', 'okt', 'nov', 'dets'];
   var juur = document.getElementById('broneeri');
   var olek = { teenus: null, paevad: [], jargmine: null, paev: null, aeg: null, asendab: null, isik: null, laeb: false };
@@ -98,11 +91,6 @@
   }
 
   function api(k) {
-    if (!LT.api) {
-      return new Promise(function (ok, viga) {
-        google.script.run.withSuccessHandler(ok).withFailureHandler(viga).api(k);
-      });
-    }
     var get = k.a === 'seaded' || k.a === 'ajad' || k.a === 'broneering';
     function vastus(r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -116,13 +104,14 @@
       // text/plain: brauser ei tee eelpäringut (Apps Script ei vasta OPTIONS-päringule).
       valikud = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(k) };
     }
-    var p = fetch(url, valikud).then(vastus);
-    if (!get) return p; // broneeringut ei korda: vastus võis kaduda, aga aeg on juba kinni
-    return p.catch(function () {
+    // Kordust lubab ainult päring, mis teist korda midagi juurde ei tee. Broneeringul on selleks tunnus „paring“.
+    var kordub = get || k.a === 'broneeri';
+    return fetch(url, valikud).then(vastus).catch(function (err) {
+      if (!kordub) throw err;
       return new Promise(function (ok) {
         setTimeout(ok, 1200);
       }).then(function () {
-        return fetch(url).then(vastus);
+        return fetch(url, valikud).then(vastus);
       });
     });
   }
@@ -310,6 +299,17 @@
     samm.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
+  /** Sama aja uus katse kasutab sama tunnust. Nii ei teki kahte broneeringut, kui skripti vastus kadus teel. */
+  function paringuTunnus(k) {
+    var voti = JSON.stringify([k.teenus, k.algus, k.epost, k.asendab || 0]);
+    if (!olek.paring || olek.paring.voti !== voti) {
+      var b = new Uint8Array(16);
+      crypto.getRandomValues(b);
+      olek.paring = { voti: voti, id: Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('') };
+    }
+    return olek.paring.id;
+  }
+
   function saada(ev) {
     ev.preventDefault();
     var v = ev.target;
@@ -326,6 +326,7 @@
       veebileht: v.elements.veebileht.value,
     };
     if (olek.asendab) k.asendab = olek.asendab;
+    k.paring = paringuTunnus(k);
     nupp.disabled = true;
     var tekst = nupp.textContent;
     nupp.textContent = 'Salvestan…';
@@ -369,7 +370,9 @@
       '<h2>' + (r.muudetud ? 'Aeg on muudetud!' : 'Aeg on broneeritud!') + '</h2>' +
       '<p class="suur">' + esc(r.aegTekstina) + '</p>' +
       '<p>' + esc(r.teenus) + ' · ' + esc(LT.aadress) + '</p>' +
-      '<p>Saatsime kinnituse aadressile <strong>' + esc(r.epost) + '</strong>. Kirjas on link, millega saad aega muuta või tühistada. Kui kirja ei tule, vaata rämpsposti kausta.</p>' +
+      (r.kiri === false
+        ? '<p>Kinnituskiri aadressile <strong>' + esc(r.epost) + '</strong> läheb teele hiljem. Aeg on sinu jaoks kinni. <a href="?id=' + encodeURIComponent(r.id) + '&amp;t=' + encodeURIComponent(r.voti) + '">Selle lingiga</a> saad aega muuta või tühistada.</p>'
+        : '<p>Saatsime kinnituse aadressile <strong>' + esc(r.epost) + '</strong>. Kirjas on link, millega saad aega muuta või tühistada. Kui kirja ei tule, vaata rämpsposti kausta.</p>') +
       '<p>Maksad salongis pärast teenust.</p>' +
       '<div class="nupurida"><a class="nupp" href="' + esc(kalendriLink(r)) + '" target="_blank" rel="noopener">' + ikoon('kalender') + 'Lisa kalendrisse</a>' +
       (LT.avaleht ? '<a class="nupp vali" href="' + esc(LT.avaleht) + '">Avalehele</a>' : '') + '</div>';
@@ -428,7 +431,7 @@
             return teade(esc(t.viga), 'viga');
           }
           h.innerHTML = '<div class="ring">' + ikoon('kalender') + '</div><h2>Aeg on tühistatud</h2><p>' + esc(t.aegTekstina) +
-            '. Saatsime kinnituse ka e-postile.</p>' + uueNupp();
+            (t.kiri === false ? '. Selle aja saab nüüd keegi teine.' : '. Saatsime kinnituse ka e-postile.') + '</p>' + uueNupp();
         }, function () {
           nupp.disabled = false;
           nupp.textContent = 'Jah, tühista';
