@@ -55,7 +55,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--salvei-tume); o
 .logo span { font-family: var(--serif); font-weight: 700; font-size: 24px; line-height: 1.1; letter-spacing: -.2px; white-space: nowrap; }
 .logo small { display: block; font-family: var(--sans); font-size: 12px; font-weight: 400; letter-spacing: .02em; color: var(--hele); }
 .paistel { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; font-size: 17px; text-decoration: none; color: var(--kohv); white-space: nowrap; }
-.pais .menuu { margin-left: auto; }
+.pais .menuu, .pais .logo + .keel { margin-left: auto; }
 /* Keele vahetus (DEC-034). Kitsas päises on ainult lühend. */
 .keel { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--pruun); text-decoration: none; white-space: nowrap; }
 .keel:hover { color: var(--kohv); }
