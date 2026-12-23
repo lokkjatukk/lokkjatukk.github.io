@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Rembel;Heli;;;
+FN:Heli Rembel
+ORG:Lokk ja Tukk OÜ
+TITLE:Barber
+TEL;TYPE=WORK,VOICE:+37253006018
+EMAIL;TYPE=WORK:lokkjatukk@gmail.com
+ADR;TYPE=WORK:;;Riia tn 11;Tartu;;51010;Estonia
+URL:https://lokkjatukk.github.io/
+END:VCARD

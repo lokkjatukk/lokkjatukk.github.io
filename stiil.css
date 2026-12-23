@@ -56,13 +56,30 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--salvei-tume); o
 .logo small { display: block; font-family: var(--sans); font-size: 12px; font-weight: 400; letter-spacing: .02em; color: var(--hele); }
 .paistel { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; font-size: 17px; text-decoration: none; color: var(--kohv); white-space: nowrap; }
 .pais .menuu { margin-left: auto; }
+/* Keele vahetus (DEC-034). Kitsas päises on ainult lühend. */
+.keel { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--pruun); text-decoration: none; white-space: nowrap; }
+.keel:hover { color: var(--kohv); }
+.keel .ikoon { width: 18px; height: 18px; }
+.jalus .keel { min-height: 0; color: inherit; text-decoration: underline; }
+.jalus .keel .ikoon, .keel .lyhike { display: none; }
+.lehepea { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.vkeel { display: flex; justify-content: flex-end; margin: -8px 2px 6px; }
 .menuu { display: flex; align-items: center; gap: 24px; }
 .menuu a { text-decoration: none; color: var(--pruun); font-size: 15px; font-weight: 600; }
 .menuu a:not(.nupp):hover { color: var(--kohv); }
-@media (max-width: 760px) { .menuu a:not(.nupp) { display: none; } .pais .sisu { height: 64px; } .logo img { height: 38px; } .logo span { font-size: 22px; } }
+/* Kogu menüü vajab koos keele ja numbriga 1050 px. */
+@media (max-width: 1060px) { .menuu a:not(.nupp) { display: none; } }
+@media (max-width: 760px) { .pais .sisu { height: 64px; } .logo img { height: 38px; } .logo span { font-size: 22px; } }
 /* Kitsal ekraanil on „Broneeri aeg“ all ribal alati olemas: päisesse jäävad nimi ja telefon. */
 @media (max-width: 760px) { .menuu { display: none; } }
-@media (max-width: 340px) { .paistel .ikoon { display: none; } .paistel { font-size: 15px; } }
+/* Telefon: nimi, keel ja number peavad ühele reale mahtuma ka 320 px ekraanil. */
+@media (max-width: 480px) {
+  .pais .sisu { gap: 8px; } .paistel .ikoon, .pais .keel .ikoon, .pais .keel .pikk { display: none; } .paistel { font-size: 16px; }
+  .pais .keel { min-width: 36px; justify-content: center; margin-left: auto; }
+  .pais .keel .lyhike { display: inline; padding: 2px 8px; border: 1px solid var(--joon); border-radius: 999px; font-size: 14px; }
+}
+@media (max-width: 380px) { .logo { gap: 7px; } .logo img { height: 33px; } .logo span { font-size: 19px; } .paistel { font-size: 15px; } }
+@media (max-width: 340px) { .pais .logo img { display: none; } .pais .sisu { gap: 5px; } }
 
 /* Nupud */
 .nupp {
@@ -313,7 +330,6 @@ button.nupp:disabled { opacity: .6; cursor: default; transform: none; }
 @media (max-width: 480px) { .samm { padding: 20px 16px; border-radius: 18px; } .samm h2 { font-size: 22px; } .broneeri { padding-top: 28px; } }
 /* Väga kitsas telefon (320 px): nupud lähevad oma reale, tekst ei jää nuppude alla. */
 @media (max-width: 360px) {
-  .logo span { font-size: 19px; } .pais .sisu { gap: 8px; }
   .valik .lisa { flex-wrap: wrap; gap: 6px 12px; } .valik .kestus { white-space: nowrap; } .valikud { grid-template-columns: minmax(0, 1fr); }
   .tooterida { flex-wrap: wrap; } .tooterida .ring { display: none; } .tooterida .kes { flex: 1 1 100%; } .tooterida .kogus, .lisatoode { margin-left: auto; }
 }

@@ -1,6 +1,6 @@
 /* Rakendus avaneb ka nõrga internetiga: võta uus versioon võrgust, kui 4 sekundiga vastust ei ole, siis telefoni mälust.
    Kliendi andmeid siin ei hoita: skripti (script.google.com) päringud lähevad alati otse võrku. */
-var MALU = 'heli-06fc768';
+var MALU = 'heli-bb150b3';
 var FAILID = ['./', 'manifest.webmanifest', 'ikoon-192.png', '../fondid/fraunces-latin.woff2', '../fondid/nunito-sans-latin.woff2', '../pildid/qr-broneeri.svg'];
 
 self.addEventListener('install', function (e) {

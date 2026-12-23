@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a time — Heli Rembel</title>
+<meta name="description" content="Book a time: barber Heli Rembel, Riia tn 11, 51010 Tartu, +372 5300 6018.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://lokkjatukk.github.io/en/book/">
+<link rel="alternate" hreflang="et" href="https://lokkjatukk.github.io/broneeri/"><link rel="alternate" hreflang="en" href="https://lokkjatukk.github.io/en/book/"><link rel="alternate" hreflang="x-default" href="https://lokkjatukk.github.io/broneeri/">
+<link rel="icon" href="../../pildid/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FAF7F2">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="et_EE">
+<meta property="og:site_name" content="Heli Rembel">
+<meta property="og:title" content="Book a time — Heli Rembel">
+<meta property="og:description" content="Book a time: barber Heli Rembel, Riia tn 11, 51010 Tartu, +372 5300 6018.">
+<meta property="og:url" content="https://lokkjatukk.github.io/en/book/">
+<meta property="og:image" content="https://lokkjatukk.github.io/pildid/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../fondid/fondid.css">
+<link rel="stylesheet" href="../../stiil.css?v=d4925a26">
+
+</head>
+<body>
+<div class="mustand">DRAFT: the services, products, prices and texts are samples. Heli will confirm them before the opening.</div>
+<header class="pais">
+  <div class="sisu">
+    <a class="logo" href="../"><img src="../../pildid/logo-nagu.svg" alt="" width="36" height="44"><span>Heli Rembel<small>Lokk ja Tukk OÜ</small></span></a>
+    
+    <a class="keel" id="keel" href="../../broneeri/" hreflang="et" lang="et" aria-label="Eesti"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span class="pikk">Eesti</span><span class="lyhike">ET</span></a>
+    <a class="paistel" href="tel:+37253006018" aria-label="Call +372 5300 6018"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.5 4-2 1.3a11 11 0 0 0 6.5 6.5l1.3-2 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg><span>+372 5300 6018</span></a>
+  </div>
+</header>
+<main class="broneeri" id="broneeri">
+  <div class="naidiseriba" id="naidise-riba" hidden><strong>SAMPLE.</strong> The times and products are made up. No booking is made and no email is sent. <a href="./">Open the real booking page</a></div>
+  <span class="silt">Barber Heli Rembel</span>
+  <h1 id="pealkiri">Book a time</h1>
+  <p class="juhatus" id="juhatus">Choose a service and a time. You pay on site after the service. Changing or cancelling is free.</p>
+  <section class="samm" id="haldus" hidden></section>
+  <div class="soovitud" id="soovitud-toode" hidden></div>
+  <section class="samm" id="samm-teenus">
+    <h2><span class="nr">1</span><span id="pealkiri-teenus">Choose a service</span></h2>
+    <div class="valikud" id="teenused"></div>
+    <p class="vahetus" id="ainult-tooted" hidden>Only want products? <a href="?ainult=tooted">Order without an appointment</a></p>
+  </section>
+  <section class="samm" id="samm-tooted" hidden>
+    <h2><span class="nr">1</span>Choose products</h2>
+    <p class="ootan" id="telli-ootan">Loading products…</p>
+    <div id="telli-koht"></div>
+    <p class="vahetus" id="ka-aeg">Need a haircut too? <a href="./">Book a time and keep the products</a></p>
+  </section>
+  <section class="samm" id="samm-aeg" hidden>
+    <h2><span class="nr">2</span>Choose a time</h2>
+    <div class="paevad" id="paevad"></div>
+    <button type="button" class="nupp vali vaike" id="veel" hidden>Show more days →</button>
+    <div id="ajad" aria-live="polite"></div>
+  </section>
+  <section class="samm" id="samm-andmed" hidden>
+    <h2><span class="nr" id="nr-andmed">3</span>Your details</h2>
+    <div class="kokkuvote" id="kokkuvote"></div>
+    <form id="vorm">
+      <label><span class="lt">Name</span><input name="nimi" autocomplete="name" required minlength="2" maxlength="80"></label>
+      <label><span class="lt">Phone</span><input name="telefon" type="tel" autocomplete="tel" required maxlength="20" placeholder="+372 5123 4567"></label>
+      <label><span class="lt">Email</span><input name="epost" type="email" autocomplete="email" required maxlength="120"></label>
+      <label><span class="lt">Note <i>(optional)</i></span><textarea name="markus" rows="3" maxlength="500"></textarea></label>
+      <fieldset class="tooted" id="tootevalik" hidden></fieldset>
+      <div class="peidus" aria-hidden="true"><label>Website<input name="veebileht" tabindex="-1" autocomplete="off"></label></div>
+      <p class="vaike"><span id="kirjade-tekst">You get the confirmation and the reminder by email</span> (<a href="../privacy/">privacy</a>).</p>
+      <button class="nupp" id="kinnita" type="submit">Confirm booking</button>
+    </form>
+  </section>
+  <div id="teade" class="teade" role="status" aria-live="polite" hidden></div>
+  <section class="samm" id="tulemus" hidden></section>
+</main>
+<footer class="bjalus">Heli Rembel · <a href="tel:+37253006018">+372 5300 6018</a> · Riia tn 11, 51010 Tartu<br><small>Lokk ja Tukk OÜ</small></footer>
+
+<script>window.LT = {"keel": "en", "api": "https://script.google.com/macros/s/AKfycbxL1hQl5F2WRS0mTk5WYgkLyUNgHflsNyqZ1_pLPwyAg6061itFwgZqEcvAC9q4lyBW/exec", "nimi": "Heli Rembel", "telefon": "+372 5300 6018", "aadress": "Riia tn 11, 51010 Tartu", "juhis": "The entrance is on Akadeemia street: the stairs at the end of the building, next to the driveway to the courtyard.", "kaart": "https://www.google.com/maps/search/?api=1&query=Lokk%20ja%20Tukk%2C%20Riia%20tn%2011%2C%2051010%20Tartu&query_place_id=ChIJ20ZT3r4360YRDwhdM4bDNag", "avaleht": "../", "uusUrl": "./", "teenused": [{"id": "meeste-loikus", "nimi": "Men's haircut", "kestus": "30 min", "hind": "price to be confirmed"}, {"id": "meeste-loikus-habe", "nimi": "Men's haircut + moustache and beard", "kestus": "50 min", "hind": "price to be confirmed"}, {"id": "laste-loikus", "nimi": "Children's haircut (up to 12 years)", "kestus": "30 min", "hind": "price to be confirmed"}], "ryhmad": {"hooldus": "Hair and beard", "kingitus": "Gifts for your loved one"}, "ikoonid": {"kell": "<svg class=\"ikoon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/><\/svg>", "kalender": "<svg class=\"ikoon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2.5\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/><\/svg>", "pudel": "<svg class=\"ikoon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9.5 3h5v3.2h-5zM8 9.2a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3V19a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2zM8 12.5h8M8 16.5h8\"/><\/svg>", "oli": "<svg class=\"ikoon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10 3h4v5.2l2.6 3.4a3 3 0 0 1 .6 1.8V19a2 2 0 0 1-2 2H8.8a2 2 0 0 1-2-2v-5.6a3 3 0 0 1 .6-1.8L10 8.2zM12 12.6s-1.9 2.2-1.9 3.5a1.9 1.9 0 0 0 3.8 0c0-1.3-1.9-3.5-1.9-3.5z\"/><\/svg>", "sprei": "<svg class=\"ikoon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 7.5h5V11H9zM10 7.5V4.5h3.2v3M7.5 13.5a2.5 2.5 0 0 1 2.5-2.5h3a2.5 2.5 0 0 1 2.5 2.5V19a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2zM17 4.5h.01M19.5 3h.01M19.5 6h.01\"/><\/svg>", "purk": "<svg class=\"ikoon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"5.5\" y=\"4.5\" width=\"13\" height=\"4\" rx=\"1.3\"/><path d=\"M6.5 8.5h11V18a2.5 2.5 0 0 1-2.5 2.5H9A2.5 2.5 0 0 1 6.5 18zM6.5 12.5h11\"/><\/svg>", "kink": "<svg class=\"ikoon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"8.5\" width=\"17\" height=\"4\" rx=\"1\"/><path d=\"M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5M12 8.5v12M12 8.5S10.8 4 8.4 4a2.2 2.2 0 0 0 0 4.5zM12 8.5S13.2 4 15.6 4a2.2 2.2 0 0 1 0 4.5z\"/><\/svg>"}};</script>
+<script>
+/* Broneerimise näidis (…/broneeri/#naidis): väljamõeldud ajad ja tooted samas kujus, nagu skript neid annab.
+   Midagi ei saadeta ja midagi ei salvestata. */
+if (location.hash === '#naidis') (function () {
+  'use strict';
+  var PAEV = 86400000;
+  var EN = window.LT.keel === 'en';
+  function hind(x) { return EN ? '€' + (x % 1 ? x.toFixed(2) : x) : (x % 1 ? x.toFixed(2).replace('.', ',') : x) + ' €'; }
+  var NP = ['P', 'E', 'T', 'K', 'N', 'R', 'L'];
+  var tooted = [
+    { id: 'n1', ryhm: 'hooldus', nimi: EN ? 'Beard oil' : 'Habemeõli', kirjeldus: EN ? 'A soft beard and calm skin.' : 'Pehme habe ja rahulik nahk.', hindArv: 14, vaba: 4, ikoon: 'oli' },
+    { id: 'n2', ryhm: 'hooldus', nimi: EN ? 'Shampoo for men' : 'Šampoon meestele', kirjeldus: EN ? 'For daily washing.' : 'Igapäevaseks pesuks.', hindArv: 12.5, vaba: 6, ikoon: 'pudel' },
+    { id: 'n3', ryhm: 'hooldus', nimi: EN ? 'Texture spray' : 'Tekstuurisprei', kirjeldus: EN ? 'Holds the style and adds volume.' : 'Hoiab soengut ja annab kohevust.', hindArv: 16, vaba: 0, ikoon: 'sprei' },
+    { id: 'n4', ryhm: 'kingitus', nimi: EN ? 'Gift set' : 'Kinkekomplekt', kirjeldus: EN ? 'Shampoo and conditioner in a gift box.' : 'Šampoon ja palsam kingikarbis.', hindArv: 29, vaba: 3, ikoon: 'kink' },
+  ];
+  tooted.forEach(function (t) {
+    t.hind = hind(t.hindArv);
+    t.olek = t.vaba > 0 ? 'olemas' : 'otsas';
+  });
+  var teenused = window.LT.teenused.map(function (t, i) { return Object.assign({}, t, { hind: hind([20, 30, 15][i % 3]) }); });
+  function paevad() {
+    var r = [];
+    for (var i = 0; i < 14; i++) {
+      var d = new Date(Date.now() + i * PAEV);
+      var ajad = [];
+      if (i > 0 && d.getDay() % 6) {
+        for (var m = 600; m < 1050; m += 45) {
+          if ((m * 7 + i * 13) % 5 < 2) continue; // mõni aeg on juba kinni
+          var a = new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(m / 60), m % 60);
+          ajad.push({ algus: a.getTime(), kell: ('0' + a.getHours()).slice(-2) + ':' + ('0' + a.getMinutes()).slice(-2) });
+        }
+      }
+      r.push({ kuupaev: d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2), nadalapaev: NP[d.getDay()], ajad: ajad });
+    }
+    return r;
+  }
+  window.LTNaidis = function (k) {
+    var r = { ok: true };
+    if (k.a === 'seaded') r = { ok: true, teenused: teenused, tooted: tooted };
+    if (k.a === 'ajad') r = { ok: true, paevad: paevad(), jargmine: null };
+    function tellitud() {
+      return (k.tooted || []).map(function (x) {
+        var p = tooted.filter(function (y) { return y.id === x.id; })[0];
+        return { id: p.id, nimi: p.nimi, n: x.n, h: p.hindArv, t: Math.max(0, x.n - p.vaba) };
+      });
+    }
+    if (k.a === 'telli') r = { ok: true, tellimus: true, id: 'naidis', voti: 'naidis', epost: k.epost, kiri: true, tooted: tellitud() };
+    if (k.a === 'broneeri') {
+      var t = teenused.filter(function (x) { return x.id === k.teenus; })[0];
+      r = {
+        ok: true, id: 'naidis', voti: 'naidis', algus: k.algus, lopp: k.algus + 1800000, teenus: t.nimi, epost: k.epost, kiri: true,
+        aegTekstina: new Date(k.algus).toLocaleDateString(EN ? 'en-GB' : 'et-EE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (EN ? ' at ' : ' kell ') +
+          new Date(k.algus).toLocaleTimeString(EN ? 'en-GB' : 'et-EE', { hour: '2-digit', minute: '2-digit' }),
+        tooted: tellitud(),
+      };
+    }
+    return new Promise(function (ok) { setTimeout(function () { ok(JSON.parse(JSON.stringify(r))); }, 250); });
+  };
+})();
+/* Lokk ja Tukk broneerimisleht. build.py paneb selle faili lehtede sisse.
+   LT.api on skripti /exec aadress, päringud käivad fetch-iga.
+   Sama kood töötab eesti- ja ingliskeelsel lehel (LT.keel, DEC-034). Iga tekst on paaris: tk('eesti', 'inglise').
+   Leht ei salvesta brauserisse midagi (küpsiseid ega localStorage'it ei ole). */
+(function () {
+  'use strict';
+  var LT = window.LT || {};
+  var PARAM = {};
+  new URLSearchParams(location.search).forEach(function (v, k) {
+    PARAM[k] = v;
+  });
+  var EN = LT.keel === 'en';
+  function tk(et, en) { return EN ? en : et; }
+  var KUUD = tk(['jaan', 'veebr', 'märts', 'apr', 'mai', 'juuni', 'juuli', 'aug', 'sept', 'okt', 'nov', 'dets'],
+    ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']);
+  var PAEVAD = tk({ E: 'Esmaspäev', T: 'Teisipäev', K: 'Kolmapäev', N: 'Neljapäev', R: 'Reede', L: 'Laupäev', P: 'Pühapäev' },
+    { E: 'Monday', T: 'Tuesday', K: 'Wednesday', N: 'Thursday', R: 'Friday', L: 'Saturday', P: 'Sunday' });
+  var juur = document.getElementById('broneeri');
+  var olek = { teenus: null, paevad: [], jargmine: null, paev: null, aeg: null, asendab: null, isik: null, laeb: false, valik: {}, vanad: [], soov: null, ainult: false, tellimus: null };
+  LT.tooted = []; // tulevad skriptist (seaded): laoseis peab olema värske
+
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+
+  function ikoon(nimi) {
+    return LT.ikoonid && LT.ikoonid[nimi] ? LT.ikoonid[nimi] : '';
+  }
+
+  function api(k) {
+    if (EN) k.keel = 'en'; // vastus ja kirjad tulevad inglise keeles
+    if (window.LTNaidis) return window.LTNaidis(k);
+    var get = ['seaded', 'ajad', 'broneering', 'uuesti'].indexOf(k.a) >= 0;
+    function vastus(r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }
+    var url = LT.api;
+    var valikud = {};
+    if (get) {
+      url += '?' + new URLSearchParams(k).toString();
+    } else {
+      // text/plain: brauser ei tee eelpäringut (Apps Script ei vasta OPTIONS-päringule).
+      valikud = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(k) };
+    }
+    // Kordust lubab ainult päring, mis teist korda midagi juurde ei tee. Broneeringul ja tellimusel on selleks tunnus „paring“.
+    var kordub = get || k.a === 'broneeri' || k.a === 'telli' || k.a === 'tellimus';
+    return fetch(url, valikud).then(vastus).catch(function (err) {
+      if (!kordub) throw err;
+      return new Promise(function (ok) {
+        setTimeout(ok, 1200);
+      }).then(function () {
+        return fetch(url, valikud).then(vastus);
+      });
+    });
+  }
+
+  /* Veateade salongile. Ainult veatekst ja brauseri tüüp, mitte kliendi andmed. Kuni 3 teadet lehe avamise kohta. */
+  var teateid = 0;
+  function teataVeast(tekst) {
+    if (teateid >= 3) return;
+    teateid++;
+    api({ a: 'viga', koht: tk('broneerimine', 'broneerimine (en)'), tekst: String(tekst).slice(0, 800), seade: navigator.userAgent }).catch(function () {});
+  }
+  window.addEventListener('error', function (e) {
+    teataVeast((e.error && e.error.stack) || e.message);
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    teataVeast((e.reason && e.reason.stack) || e.reason);
+  });
+
+  function yhenduseViga(kus) {
+    if (typeof kus === 'string') teataVeast('Ühendus skriptiga ei õnnestunud: ' + kus);
+    teade(tk('Ühendus ei õnnestunud. Kontrolli internetiühendust ja proovi uuesti. Võid ka helistada: ', 'The connection failed. Check your internet connection and try again. You can also call: ') + telLink() + '.', 'viga');
+  }
+  function telLink() {
+    return '<a href="tel:' + esc(LT.telefon.replace(/\s/g, '')) + '">' + esc(LT.telefon) + '</a>';
+  }
+
+  function teade(html, liik) {
+    var el = document.getElementById('teade');
+    el.className = 'teade' + (liik ? ' ' + liik : '');
+    el.innerHTML = html || '';
+    el.hidden = !html;
+    if (html && liik === 'viga') el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  function teenus(id) {
+    for (var i = 0; i < LT.teenused.length; i++) if (LT.teenused[i].id === id) return LT.teenused[i];
+    return null;
+  }
+
+  function kuupaev(kp) {
+    var o = kp.split('-');
+    return Number(o[2]) + tk('. ', ' ') + KUUD[Number(o[1]) - 1];
+  }
+
+  /* ---------- 1. Teenus ---------- */
+  function naitaTeenused() {
+    var html = LT.teenused.map(function (t) {
+      var valitud = olek.teenus && olek.teenus.id === t.id;
+      return '<button type="button" class="valik teenusvalik" data-teenus="' + esc(t.id) + '" aria-pressed="' + valitud + '">' +
+        '<span class="nimi">' + esc(t.nimi) + '</span>' +
+        '<span class="lisa"><span class="kestus">' + ikoon('kell') + esc(t.kestus) + '</span><span class="hind">' + esc(t.hind) + '</span></span>' +
+        '</button>';
+    }).join('');
+    var el = document.getElementById('teenused');
+    var uus = document.createElement('div');
+    uus.innerHTML = html;
+    var samad = el.children.length === uus.children.length && Array.prototype.every.call(uus.children, function (b, i) { return b.dataset.teenus === el.children[i].dataset.teenus; });
+    if (!samad) {
+      el.innerHTML = html;
+      return;
+    }
+    // Samad teenused: muudan ainult tekste. Kui nupp vahetuks sõrme all (hinnad tulevad skriptist), läheks vajutus kaduma.
+    Array.prototype.forEach.call(uus.children, function (b, i) {
+      var vana = el.children[i];
+      vana.setAttribute('aria-pressed', b.getAttribute('aria-pressed'));
+      ['.nimi', '.kestus', '.hind'].forEach(function (q) {
+        if (vana.querySelector(q).innerHTML !== b.querySelector(q).innerHTML) vana.querySelector(q).innerHTML = b.querySelector(q).innerHTML;
+      });
+    });
+  }
+
+  /** soov: aeg, mille klient valis kirjas (millisekundid). */
+  function valiTeenus(id, soov) {
+    var t = teenus(id);
+    if (!t) return;
+    olek.soov = soov || null;
+    olek.teenus = t;
+    olek.paev = null;
+    olek.aeg = null;
+    naitaTeenused();
+    document.getElementById('samm-aeg').hidden = false;
+    document.getElementById('samm-andmed').hidden = true;
+    teade('');
+    olek.paevad = [];
+    olek.keri = true;
+    laePaevad(null);
+    document.getElementById('samm-aeg').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  /* ---------- 2. Päev ja aeg ---------- */
+  function laePaevad(alates, jatka) {
+    if (olek.laeb) return;
+    olek.laeb = true;
+    var teenuseId = olek.teenus.id;
+    if (!jatka) document.getElementById('ajad').innerHTML = '<p class="ootan">' + tk('Otsin vabu aegu…', 'Looking for free times…') + '</p>';
+    document.getElementById('veel').hidden = true;
+    var k = { a: 'ajad', teenus: teenuseId, paevi: 14 };
+    if (alates) k.alates = alates;
+    if (olek.asendab) {
+      k.id = olek.asendab.id;
+      k.t = olek.asendab.t;
+    }
+    api(k).then(function (r) {
+      olek.laeb = false;
+      if (!olek.teenus || olek.teenus.id !== teenuseId) return; // vahepeal valiti teine teenus
+      if (!r.ok) return teade(esc(r.viga), 'viga');
+      olek.paevad = jatka ? olek.paevad.concat(r.paevad) : r.paevad;
+      olek.jargmine = r.jargmine;
+      var vabu = r.paevad.some(function (p) {
+        return p.ajad.length > 0;
+      });
+      // Kui kahe nädala jooksul vaba aega ei ole, otsi automaatselt edasi.
+      if (!vabu && r.jargmine && olek.paevad.length < 100) return laePaevad(r.jargmine, true);
+      if (olek.soov && leiaSoov() === null && r.jargmine && new Date(r.jargmine).getTime() <= olek.soov) return laePaevad(r.jargmine, true);
+      if (!olek.paev) {
+        for (var i = 0; i < olek.paevad.length; i++) {
+          if (olek.paevad[i].ajad.length) {
+            olek.paev = olek.paevad[i].kuupaev;
+            break;
+          }
+        }
+      }
+      if (olek.soov) {
+        var soov = olek.soov;
+        var paev = leiaSoov();
+        olek.soov = null;
+        if (paev) {
+          olek.keri = false;
+          olek.paev = paev;
+          naitaPaevad();
+          return valiAeg(soov);
+        }
+        teade(tk('See aeg on juba võetud. Vali palun teine aeg.', 'This time is already taken. Please choose another time.'), 'viga');
+      }
+      naitaPaevad();
+      if (olek.keri) {
+        // Kerin uuesti, kui ajad on näha: enne laadimist võis leht olla liiga lühike.
+        olek.keri = false;
+        document.getElementById('samm-aeg').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
+    }, function () {
+      olek.laeb = false;
+      document.getElementById('ajad').innerHTML = '';
+      yhenduseViga('ajad');
+    });
+  }
+
+  /** Päev, millel on kirjast valitud aeg veel vaba, või null. */
+  function leiaSoov() {
+    for (var i = 0; i < olek.paevad.length; i++) {
+      if (olek.paevad[i].ajad.some(function (a) { return a.algus === olek.soov; })) return olek.paevad[i].kuupaev;
+    }
+    return null;
+  }
+
+  function naitaPaevad() {
+    var paevad = document.getElementById('paevad');
+    paevad.innerHTML = olek.paevad.map(function (p) {
+      var vaba = p.ajad.length > 0;
+      var o = p.kuupaev.split('-');
+      return '<button type="button" class="paev" data-paev="' + p.kuupaev + '" aria-pressed="' + (olek.paev === p.kuupaev) + '"' +
+        (vaba ? '' : ' disabled') + ' aria-label="' + esc(PAEVAD[p.nadalapaev] + ' ' + kuupaev(p.kuupaev) + ', ' + (vaba ? p.ajad.length + tk(' vaba aega', ' free times') : tk('vabu aegu ei ole', 'no free times'))) + '">' +
+        '<span class="np">' + esc(tk(p.nadalapaev, PAEVAD[p.nadalapaev].slice(0, 3))) + '</span><span class="nr">' + Number(o[2]) + '</span><span class="kuu">' + KUUD[Number(o[1]) - 1] + '</span>' +
+        '</button>';
+    }).join('');
+    document.getElementById('veel').hidden = !olek.jargmine;
+    var valitud = paevad.querySelector('[aria-pressed="true"]');
+    if (valitud) valitud.scrollIntoView({ block: 'nearest', inline: 'center' });
+    naitaAjad();
+  }
+
+  function naitaAjad() {
+    var el = document.getElementById('ajad');
+    var paev = null;
+    for (var i = 0; i < olek.paevad.length; i++) if (olek.paevad[i].kuupaev === olek.paev) paev = olek.paevad[i];
+    if (!paev) {
+      el.innerHTML = olek.paevad.length
+        ? '<p class="ootan">' + tk('Järgmise 90 päeva jooksul vabu aegu ei leitud. Helista: ', 'There are no free times in the next 90 days. Please call: ') + telLink() + '.</p>'
+        : '';
+      return;
+    }
+    el.innerHTML = '<h3 class="paevapealkiri">' + esc(paevaNimi(paev.nadalapaev)) + ', ' + kuupaev(paev.kuupaev) + '</h3>' +
+      '<div class="kellad">' + paev.ajad.map(function (a) {
+        return '<button type="button" class="kell" data-aeg="' + a.algus + '" aria-pressed="' + (olek.aeg && olek.aeg.algus === a.algus) + '">' + esc(a.kell) + '</button>';
+      }).join('') + '</div>';
+  }
+
+  function paevaNimi(t) {
+    return PAEVAD[t] || t;
+  }
+
+  function valiAeg(algus) {
+    var paev;
+    for (var i = 0; i < olek.paevad.length; i++) if (olek.paevad[i].kuupaev === olek.paev) paev = olek.paevad[i];
+    var aeg = null;
+    paev.ajad.forEach(function (a) {
+      if (a.algus === algus) aeg = a;
+    });
+    if (!aeg) return;
+    olek.aeg = { algus: aeg.algus, kell: aeg.kell, paev: paev };
+    naitaAjad();
+    naitaVorm();
+  }
+
+  /* ---------- Tooted (soovi korral) ---------- */
+  /** x on null, kui Heli ei ole hinda veel lisanud. */
+  function euro(x) {
+    if (typeof x !== 'number') return tk('hind täpsustamisel', 'price to be confirmed');
+    return EN ? '€' + (x % 1 ? x.toFixed(2) : x) : (x % 1 ? x.toFixed(2).replace('.', ',') : x) + ' €';
+  }
+  function reaHind(x) { return euro(typeof x.h === 'number' ? x.h * x.n : null); }
+  /** Selle broneeringu jaoks juba laost kõrvale pandud. */
+  function omaLaost(id) {
+    return olek.vanad.reduce(function (s, x) { return x.id === id ? x.n - (x.t || 0) : s; }, 0);
+  }
+  /** Tooted, mida saab valida. laos: mitu tükki klient kohe kätte saab. Mis on sellest rohkem, selle tellib Heli juurde. */
+  function valitavad() {
+    var loend = LT.tooted.map(function (t) {
+      return Object.assign({}, t, { max: 9, laos: t.vaba + omaLaost(t.id) });
+    });
+    olek.vanad.forEach(function (x) { // Heli võttis toote kodulehelt ära, aga klient oli selle juba tellinud
+      if (loend.some(function (t) { return t.id === x.id; })) return;
+      loend.push({ id: x.id, ryhm: 'hooldus', nimi: x.nimi, kirjeldus: '', hind: euro(x.h), hindArv: x.h, ikoon: 'pudel', max: x.n, laos: omaLaost(x.id) });
+    });
+    return loend;
+  }
+  function valitud() {
+    return valitavad().filter(function (t) { return olek.valik[t.id] > 0; }).map(function (t) {
+      var n = Math.min(olek.valik[t.id], t.max);
+      return n > t.laos ? { id: t.id, n: n, telli: true } : { id: t.id, n: n };
+    });
+  }
+  function naitaTooted() {
+    var el = document.getElementById('tootevalik');
+    var loend = valitavad();
+    el.hidden = !loend.length;
+    if (!loend.length) return;
+    var ajata = olek.ainult || olek.tellimus;
+    var summa = 0;
+    var tellida = false;
+    var hinnata = false;
+    el.innerHTML = (ajata ? '' : '<legend>' + tk('Võta midagi koju kaasa', 'Take something home') + '</legend><p class="valikuline">' + tk('Soovi korral. Võid ka vahele jätta.', 'Optional. You can skip this.') + '</p>') + Object.keys(LT.ryhmad).map(function (ryhm) {
+      var omad = loend.filter(function (t) { return t.ryhm === ryhm; });
+      return omad.length ? '<h3>' + esc(LT.ryhmad[ryhm]) + '</h3>' + omad.map(function (t) {
+        var n = Math.min(olek.valik[t.id] || 0, t.max);
+        var lisa = t.laos > 0 ? tk('Lisa', 'Add') : tk('Telli', 'Order');
+        var puudu = n - t.laos; // selle osa tellib Heli juurde
+        if (puudu > 0) tellida = true;
+        if (n && t.hindArv === null) hinnata = true;
+        summa += n * t.hindArv;
+        return '<div class="tooterida' + (n ? ' valitud' : '') + '"><span class="ring">' + ikoon(t.ikoon) + '</span>' +
+          '<span class="kes"><strong>' + esc(t.nimi) + '</strong><small>' + esc(t.kirjeldus) + '</small><b' + (t.hindArv === null ? ' class="hinnata"' : '') + '>' + esc(t.hind) + '</b>' +
+          (puudu > 0 ? '<em>' + (t.laos > 0 ? tk('Laos on ' + t.laos + ', tellime ' + puudu, t.laos + ' in stock, we order ' + puudu) : tk('Tellime sinu jaoks', 'We order it for you')) + '</em>' : t.laos > 0 ? '' : '<em>' + tk('Praegu otsas', 'Out of stock') + '</em>') + '</span>' +
+          (n ? '<span class="kogus"><button type="button" data-toode="' + esc(t.id) + '" data-n="-1" aria-label="' + tk('Üks vähem: ', 'One less: ') + esc(t.nimi) + '">−</button><output>' + n + '</output>' +
+            '<button type="button" data-toode="' + esc(t.id) + '" data-n="1" aria-label="' + tk('Üks rohkem: ', 'One more: ') + esc(t.nimi) + '"' + (n >= t.max ? ' disabled' : '') + '>+</button></span>'
+            : '<button type="button" class="lisatoode" data-toode="' + esc(t.id) + '" data-n="1" aria-label="' + lisa + ': ' + esc(t.nimi) + '">' + lisa + '</button>') + '</div>';
+      }).join('') : '';
+    }).join('') + (summa ? '<p class="summa">' + tk('Tooted kokku', 'Products in total') + ' <strong>' + esc(euro(summa)) + '</strong>. ' + tk('Maksad kohapeal, kui toote kätte saad.', 'You pay on site when you get the products.') + '</p>' : '') +
+      (hinnata ? '<p class="tellimisel">' + tk('Kui hind on täpsustamisel, ütleb Heli selle sulle enne ostu.', 'If a price is to be confirmed, Heli will tell you the price before you buy.') + '</p>' : '') +
+      (tellida ? '<p class="tellimisel">' + tk('Mida laos ei ole, selle tellib Heli sinu jaoks. ', 'Heli will order what is not in stock. ') + (ajata ? kaes() : hilineb()) + '</p>' : '');
+  }
+  function tellib() { return tk('Heli tellib puuduva toote. ', 'Heli will order the missing product. '); }
+  function kaes() { return tk('Ta annab teada, kui see on käes.', 'You will get a message when it is here.'); }
+  function hilineb() {
+    return tk('Kui toode ei jõua sinu ajaks kohale, annab ta sulle teada.', 'If it does not arrive before your appointment, Heli will let you know.');
+  }
+  function muudaValik(id, n) {
+    olek.valik[id] = Math.max(0, (olek.valik[id] || 0) + n);
+    naitaTooted();
+    var b = document.querySelector('#tootevalik [data-toode="' + id + '"][data-n="' + n + '"]:not(:disabled)') || document.querySelector('#tootevalik [data-toode="' + id + '"]');
+    if (b) b.focus({ preventScroll: true });
+  }
+  function tootedTekst(read) {
+    return read.map(function (x) {
+      return esc(x.nimi) + (x.n > 1 ? ' × ' + x.n : '') + ' (' + esc(reaHind(x)) + (!x.t ? '' : ', ' + (x.t < x.n ? x.t + ' ' : '') + tk('tellimisel', 'on order')) + ')';
+    }).join(', ');
+  }
+  function onTellimisel(read) { return read.some(function (x) { return x.t > 0; }); }
+
+  /** Avalehe nupp „Telli“ (?ainult=tooted&toode=…): toode on kohe valitud. Ilma „ainult“-ita: toode läheb broneeringuga kaasa. */
+  function naitaSoovitudToode() {
+    var t = LT.tooted.filter(function (x) { return x.id === PARAM.toode; })[0];
+    var el = document.getElementById('soovitud-toode');
+    PARAM.toode = ''; // teist korda ei vali: klient võis toote vahepeal eemaldada
+    if (!t || PARAM.id) return;
+    olek.valik[t.id] = olek.valik[t.id] || 1;
+    if (olek.ainult) return;
+    el.innerHTML = '<p><strong>' + esc(t.nimi) + ' (' + esc(t.hind) + ') ' + tk('on valitud.', 'is selected.') + '</strong> ' + (t.vaba > 0 ? tk('Heli paneb selle sinu jaoks valmis.', 'Heli will have it ready for you.') : tk('Heli tellib selle sinu jaoks.', 'Heli will order it for you.')) +
+      tk(' Vali nüüd teenus ja aeg. Toote saad kätte ja maksad kohapeal.', ' Now choose a service and a time. You get the product and pay for it on site.') + '</p>';
+    el.hidden = false;
+  }
+
+  /* ---------- Tellimus ilma juuksuriajata ---------- */
+  function panePealkiri(tekst) {
+    document.title = tekst + ' — ' + LT.nimi;
+    document.getElementById('pealkiri').textContent = tekst;
+  }
+
+  /** ainult: true näitab toodete tellimist ilma ajata, false tavalist broneerimist. Valitud tooted ja kirjutatud andmed jäävad alles. */
+  function valiViis(ainult) {
+    olek.ainult = ainult;
+    olek.teenus = olek.aeg = olek.soov = null;
+    panePealkiri(ainult ? tk('Telli tooted', 'Order products') : tk('Broneeri aeg', 'Book a time'));
+    document.getElementById('juhatus').textContent = ainult
+      ? tk('Vali tooted ja jäta oma andmed. Heli annab teada, kui saad järele tulla. Ette ei pea midagi maksma.', 'Choose products and leave your details. Heli will let you know when you can pick them up. You do not pay anything in advance.')
+      : tk('Vali teenus ja sobiv aeg. Maksad kohapeal pärast teenust. Aja muutmine ja tühistamine on tasuta.', 'Choose a service and a time. You pay on site after the service. Changing or cancelling is free.');
+    document.getElementById('kirjade-tekst').textContent = ainult ? tk('Kinnitus ja teade, et tooted on valmis, tulevad e-postile', 'You get the confirmation, and a message when the products are ready, by email')
+      : tk('Kinnitus ja meeldetuletus tulevad e-postile', 'You get the confirmation and the reminder by email');
+    document.getElementById('nr-andmed').textContent = ainult ? '2' : '3';
+    document.getElementById('samm-tooted').hidden = !ainult;
+    document.getElementById('samm-teenus').hidden = ainult;
+    document.getElementById('samm-aeg').hidden = true;
+    document.getElementById('samm-andmed').hidden = !ainult;
+    document.getElementById('kokkuvote').hidden = ainult;
+    document.getElementById('soovitud-toode').hidden = true;
+    teade('');
+    var valik = document.getElementById('tootevalik');
+    if (ainult) document.getElementById('telli-koht').appendChild(valik);
+    else document.getElementById('vorm').insertBefore(valik, document.querySelector('#vorm .peidus'));
+    document.getElementById('kinnita').textContent = ainult ? tk('Kinnita tellimus', 'Confirm order') : tk('Kinnita broneering', 'Confirm booking');
+    naitaTeenused();
+    if (ainult) naitaTooted();
+  }
+
+  function naitaTellitud(r) {
+    ['samm-tooted', 'samm-andmed'].forEach(function (x) { document.getElementById(x).hidden = true; });
+    var el = document.getElementById('tulemus');
+    el.hidden = false;
+    el.innerHTML = '<div class="ring">' + ikoon('kink') + '</div><h2>' + tk('Tellimus on kirjas!', 'We have your order!') + '</h2>' +
+      '<p class="suur">' + tootedTekst(r.tooted) + '</p>' +
+      '<p>' + tk('Kui tooted on valmis, annab Heli sulle teada ja võid neile järele tulla. Maksad kohapeal.', 'When the products are ready, Heli will let you know and you can pick them up. You pay on site.') + '</p>' + aadress() +
+      kirjaTekst(r, tk('Tellimus on kirjas.', 'We have your order.'), true, '') +
+      '<div class="nupurida"><a class="nupp" href="' + esc(LT.uusUrl || '?') + '">' + ikoon('kalender') + tk('Broneeri ka aeg', 'Book a time too') + '</a>' +
+      (LT.avaleht ? '<a class="nupp vali" href="' + esc(LT.avaleht) + '">' + tk('Avalehele', 'Home page') + '</a>' : '') + '</div>';
+    el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  /** Kinnituskirja lõik tulemuse lehel. tellimus: tooted ilma ajata. */
+  function kirjaTekst(r, olemas, tellimus, lisa) {
+    var url = '<a href="?id=' + encodeURIComponent(r.id) + '&amp;t=' + encodeURIComponent(r.voti) + '">';
+    var link = tk(url + 'Selle lingiga</a> saad ' + (tellimus ? 'tellimust' : 'aega') + ' muuta või tühistada.', 'Use ' + url + 'this link</a> to change or cancel the ' + (tellimus ? 'order.' : 'appointment.'));
+    var epost = ' <strong>' + esc(r.epost) + '</strong>';
+    if (window.LTNaidis) return '<p>' + tk('<strong>See oli näidis.</strong> ' + (tellimus ? 'Tellimust' : 'Broneeringut') + ' ei tekkinud ja kirja ei saadetud. Päris süsteem saadab nüüd kinnituse e-postile.',
+      '<strong>This was a sample.</strong> No ' + (tellimus ? 'order' : 'booking') + ' was made and no email was sent. The real system now sends a confirmation by email.') + '</p>';
+    if (r.kiri === false) return '<p>' + tk('Kinnituskiri aadressile' + epost + ' läheb teele hiljem. ', 'We will send the confirmation to' + epost + ' later. ') + olemas + ' ' + link + '</p>';
+    return '<p>' + tk('Saatsime kinnituse aadressile' + epost + '. <strong>Kui kirja ei tule, vaata rämpsposti kausta</strong> ja märgi kiri seal turvaliseks.',
+      'We sent the confirmation to' + epost + '. <strong>If you do not see the email, check your spam folder</strong> and mark it as safe.') + lisa + '</p><p>' + link + '</p>';
+  }
+
+  /** Link tellimuse kirjast: mis seisus tellimus on, muutmine ja tühistamine. */
+  function haldaTellimust(h, r) {
+    olek.tellimus = r;
+    paneTellimus(r.tooted);
+    panePealkiri(tk('Sinu tellimus', 'Your order'));
+    document.getElementById('juhatus').textContent = tk('Muutmine ja tühistamine on tasuta.', 'Changing or cancelling is free.');
+    if (r.makstud) {
+      h.innerHTML = '<h2>' + tk('Tellimus on täidetud', 'The order is complete') + '</h2><p>' + tootedTekst(r.tooted) + tk('. Aitäh!', '. Thank you!') + '</p>' + uueNupp(true);
+      return;
+    }
+    h.innerHTML = '<span class="silt">' + tk('Tellitud ', 'Ordered on ') + esc(r.paev) + '</span><h2 id="tellimuse-seis"></h2><p id="tellimuse-jutt"></p>' + aadress() +
+      '<div id="halda-tooted"></div>' + tyhistusNupud(tk('Tühista tellimus', 'Cancel order'), tk('Kas tühistan selle tellimuse?', 'Cancel this order?'));
+    naitaTellimuseSeis();
+    naitaTellimus();
+    seoTyhistus(function (t) {
+      h.innerHTML = '<div class="ring">' + ikoon('kink') + '</div><h2>' + tk('Tellimus on tühistatud', 'The order is cancelled') + '</h2>' + (t.kiri === false ? '' : '<p>' + tk('Saatsime kinnituse ka e-postile.', 'We also sent you a confirmation by email.') + '</p>') + uueNupp(true);
+    });
+  }
+  function naitaTellimuseSeis() {
+    document.getElementById('tellimuse-seis').textContent = olek.tellimus.teatatud ? tk('Tooted on valmis', 'The products are ready') : tk('Tooted ei ole veel valmis', 'The products are not ready yet');
+    document.getElementById('tellimuse-jutt').innerHTML = olek.tellimus.teatatud
+      ? tk('Võid järele tulla. Helista enne tulekut, siis on Heli kindlasti kohal: ', 'You can pick them up. Please call before you come, so that Heli is there: ') + telLink() + '.'
+      : tk('Heli annab sulle teada, kui saad järele tulla.', 'Heli will let you know when you can pick them up.');
+  }
+
+  /* ---------- 3. Andmed ---------- */
+  function naitaKokkuvote() {
+    var t = olek.teenus;
+    var a = olek.aeg;
+    document.getElementById('kokkuvote').innerHTML =
+      '<div><strong>' + esc(t.nimi) + '</strong><br>' + esc(paevaNimi(a.paev.nadalapaev)) + ', ' + kuupaev(a.paev.kuupaev) + tk(' kell ', ' at ') + esc(a.kell) +
+      '</div><div class="hind">' + esc(t.hind) + '</div>';
+  }
+
+  function naitaVorm() {
+    naitaKokkuvote();
+    var samm = document.getElementById('samm-andmed');
+    samm.hidden = false;
+    taidaIsik();
+    naitaTooted();
+    document.getElementById('kinnita').textContent = olek.asendab ? tk('Kinnita uus aeg', 'Confirm new time') : tk('Kinnita broneering', 'Confirm booking');
+    samm.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  function taidaIsik() {
+    var v = document.getElementById('vorm');
+    if (olek.isik) ['nimi', 'telefon', 'epost'].forEach(function (k) {
+      if (!v.elements[k].value) v.elements[k].value = olek.isik[k] || '';
+    });
+  }
+
+  /** Sama aja uus katse kasutab sama tunnust. Nii ei teki kahte broneeringut, kui skripti vastus kadus teel. */
+  function paringuTunnus(k) {
+    var voti = JSON.stringify(k.a === 'telli' ? [k.tooted, k.epost] : [k.teenus, k.algus, k.epost, k.asendab || 0]);
+    if (!olek.paring || olek.paring.voti !== voti) {
+      var b = new Uint8Array(16);
+      crypto.getRandomValues(b);
+      olek.paring = { voti: voti, id: Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('') };
+    }
+    return olek.paring.id;
+  }
+
+  function saada(ev) {
+    ev.preventDefault();
+    var v = ev.target;
+    var nupp = document.getElementById('kinnita');
+    if (nupp.disabled) return;
+    if (olek.ainult && !valitud().length) return teade(tk('Vali vähemalt üks toode.', 'Choose at least one product.'), 'viga');
+    var k = {
+      a: olek.ainult ? 'telli' : 'broneeri',
+      nimi: v.elements.nimi.value,
+      telefon: v.elements.telefon.value,
+      epost: v.elements.epost.value,
+      markus: v.elements.markus.value,
+      veebileht: v.elements.veebileht.value,
+    };
+    if (!olek.ainult) {
+      k.teenus = olek.teenus.id;
+      k.algus = olek.aeg.algus;
+    }
+    if (olek.asendab) k.asendab = olek.asendab;
+    if (!document.getElementById('tootevalik').hidden) k.tooted = valitud();
+    k.paring = paringuTunnus(k);
+    nupp.disabled = true;
+    var tekst = nupp.textContent;
+    nupp.textContent = tk('Salvestan…', 'Saving…');
+    teade('');
+    api(k).then(function (r) {
+      nupp.disabled = false;
+      nupp.textContent = tekst;
+      if (r.ok) return r.tellimus ? naitaTellitud(r) : naitaValmis(r);
+      teade(esc(r.viga), 'viga');
+      if (r.tooteViga) uuendaSeaded(); // laoseis muutus vahepeal
+      if (r.kinni) {
+        olek.aeg = null;
+        document.getElementById('samm-andmed').hidden = true;
+        olek.paevad = [];
+        laePaevad(olek.paev, false);
+      }
+    }, function () {
+      nupp.disabled = false;
+      nupp.textContent = tekst;
+      yhenduseViga(k.a);
+    });
+  }
+
+  function kalendriLink(r) {
+    function utc(ms) {
+      return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    }
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(tk('Juuksur ', 'Barber ') + LT.nimi + ': ' + r.teenus) +
+      '&dates=' + utc(r.algus) + '/' + utc(r.lopp) + '&location=' + encodeURIComponent(LT.aadress);
+  }
+
+  function naitaValmis(r) {
+    document.getElementById('samm-teenus').hidden = true;
+    document.getElementById('samm-aeg').hidden = true;
+    document.getElementById('samm-andmed').hidden = true;
+    var h = document.getElementById('haldus');
+    if (h) h.hidden = true;
+    var el = document.getElementById('tulemus');
+    el.hidden = false;
+    el.innerHTML =
+      '<div class="ring">' + ikoon('kalender') + '</div>' +
+      '<h2>' + (r.muudetud ? tk('Aeg on muudetud!', 'Your appointment has changed!') : tk('Aeg on broneeritud!', 'Your appointment is booked!')) + '</h2>' +
+      '<p class="suur">' + esc(r.aegTekstina) + '</p>' +
+      '<p>' + esc(r.teenus) + '</p>' + aadress() +
+      (r.tooted && r.tooted.length ? '<p>' + tk('Sinu tooted', 'Your products') + ': <strong>' + tootedTekst(r.tooted) + '</strong>. ' + (onTellimisel(r.tooted) ? tellib() + hilineb() : tk('Heli paneb need sinu jaoks valmis.', 'Heli will have them ready for you.')) + '</p>' : '') +
+      kirjaTekst(r, tk('Aeg on sinu jaoks kinni.', 'Your time is reserved.'), false, tk(' Siis jõuab ka meeldetuletus kohale.', ' Then the reminder will reach you too.')) +
+      '<p>' + tk('Maksad kohapeal pärast teenust.', 'You pay on site after the service.') + '</p>' +
+      '<div class="nupurida"><a class="nupp" href="' + esc(kalendriLink(r)) + '" target="_blank" rel="noopener">' + ikoon('kalender') + tk('Lisa kalendrisse', 'Add to calendar') + '</a>' +
+      (LT.avaleht ? '<a class="nupp vali" href="' + esc(LT.avaleht) + '">' + tk('Avalehele', 'Home page') + '</a>' : '') + '</div>';
+    el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  function aadress() {
+    return '<p><a href="' + esc(LT.kaart) + '" target="_blank" rel="noopener">' + esc(LT.aadress) + '</a>' + (LT.juhis ? '<br>' + esc(LT.juhis) : '') + '</p>';
+  }
+
+  /* ---------- Muuda või tühista (link kinnituskirjast) ---------- */
+  function halda() {
+    var h = document.getElementById('haldus');
+    h.hidden = false;
+    h.innerHTML = '<p class="ootan">' + tk('Otsin sinu broneeringut…', 'Looking for your booking…') + '</p>';
+    document.getElementById('samm-teenus').hidden = true;
+    api({ a: 'broneering', id: PARAM.id, t: PARAM.t }).then(function (r) {
+      if (!r.ok) {
+        h.innerHTML = '<h2>' + tk('See link enam ei kehti', 'This link is no longer valid') + '</h2><p>' + esc(r.viga) + '</p>' + uueNupp();
+        return;
+      }
+      if (r.moodas) {
+        h.innerHTML = '<h2>' + tk('See aeg on möödas', 'This appointment has passed') + '</h2><p>' + esc((r.teenuseNimi ? r.teenuseNimi + ', ' : '') + r.aegTekstina) + '.</p>' + uueNupp();
+        return;
+      }
+      if (r.tellimus) return haldaTellimust(h, r);
+      panePealkiri(tk('Sinu broneering', 'Your booking'));
+      olek.isik = { nimi: r.nimi, telefon: r.telefon, epost: r.epost };
+      paneTellimus(r.tooted || []);
+      h.innerHTML =
+        '<h2>' + esc(r.teenuseNimi || tk('Sinu aeg', 'Your appointment')) + '</h2>' +
+        '<p class="suur">' + esc(r.aegTekstina) + '</p>' +
+        aadress() +
+        '<div id="halda-tooted"></div>' +
+        tyhistusNupud(tk('Tühista aeg', 'Cancel'), tk('Kas tühistan selle aja?', 'Cancel this appointment?'), '<button type="button" class="nupp" id="muuda">' + ikoon('kalender') + tk('Muuda aega', 'Change time') + '</button>');
+      naitaTellimus();
+      if (location.hash === '#tooted') document.getElementById('halda-tooted').scrollIntoView({ block: 'center' });
+      document.getElementById('muuda').onclick = function () {
+        // Tootevalik liigub broneeringu vormi juurde tagasi.
+        document.getElementById('vorm').insertBefore(document.getElementById('tootevalik'), document.querySelector('#vorm .peidus'));
+        document.getElementById('halda-tooted').innerHTML = '';
+        olek.asendab = { id: PARAM.id, t: PARAM.t };
+        document.getElementById('samm-teenus').hidden = false;
+        document.getElementById('pealkiri-teenus').textContent = tk('Vali teenus ja uus aeg', 'Choose a service and a new time');
+        // Teenus võib olla hinnakirjast kadunud: siis valib klient uue.
+        if (teenus(r.teenus)) valiTeenus(r.teenus);
+        else document.getElementById('samm-teenus').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      };
+      seoTyhistus(function (t) {
+        h.innerHTML = '<div class="ring">' + ikoon('kalender') + '</div><h2>' + tk('Aeg on tühistatud', 'Your appointment is cancelled') + '</h2><p>' + esc(t.aegTekstina) + '. ' +
+          (t.kiri === false ? tk('Selle aja saab nüüd keegi teine.', 'Someone else can now book this time.') : tk('Saatsime kinnituse ka e-postile.', 'We also sent you a confirmation by email.')) + '</p>' + uueNupp();
+      });
+    }, function () {
+      h.innerHTML = '';
+      yhenduseViga('broneering');
+    });
+  }
+
+  var JAH = tk('Jah, tühista', 'Yes, cancel');
+  /** Nupp „Tühista“ ja kinnituse küsimus. ees: nupud, mis on sellest eespool. */
+  function tyhistusNupud(nimi, kysimus, ees) {
+    return '<div class="nupurida" id="halda-nupud">' + (ees || '') + '<button type="button" class="nupp vali" id="tyhista">' + nimi + '</button></div>' +
+      '<div class="kinnitus" id="kinnitus" hidden><p><strong>' + kysimus + '</strong> ' + tk('Tühistamine on tasuta.', 'Cancelling is free.') + '</p>' +
+      '<div class="nupurida"><button type="button" class="nupp" id="jah">' + JAH + '</button><button type="button" class="nupp vali" id="ei">' + tk('Ei', 'No') + '</button></div></div>';
+  }
+  function seoTyhistus(valmis) {
+    document.getElementById('tyhista').onclick = function () {
+      document.getElementById('halda-nupud').hidden = true;
+      document.getElementById('kinnitus').hidden = false;
+    };
+    document.getElementById('ei').onclick = function () {
+      document.getElementById('halda-nupud').hidden = false;
+      document.getElementById('kinnitus').hidden = true;
+    };
+    document.getElementById('jah').onclick = function () {
+      var nupp = this;
+      nupp.disabled = true;
+      nupp.textContent = tk('Tühistan…', 'Cancelling…');
+      api({ a: 'tyhista', id: PARAM.id, t: PARAM.t }).then(function (t) {
+        if (t.ok) return valmis(t);
+        nupp.disabled = false;
+        nupp.textContent = JAH;
+        teade(esc(t.viga), 'viga');
+      }, function () {
+        nupp.disabled = false;
+        nupp.textContent = JAH;
+        yhenduseViga('tyhista');
+      });
+    };
+  }
+
+  function paneTellimus(read) {
+    olek.vanad = read;
+    olek.valik = {};
+    read.forEach(function (x) { olek.valik[x.id] = x.n; });
+  }
+
+  /** Tooted broneeringu haldamise lehel: mis on tellitud, ja valik kohe avatuna, kui klient tuli kirja lingist „Muuda tooteid“. */
+  function naitaTellimus(avatud) {
+    var el = document.getElementById('halda-tooted');
+    if (!el || olek.asendab) return;
+    var valik = document.getElementById('tootevalik');
+    document.getElementById('vorm').insertBefore(valik, document.querySelector('#vorm .peidus')); // et innerHTML seda ära ei kustutaks
+    if (!olek.vanad.length && !valitavad().length) { el.innerHTML = ''; return; }
+    el.innerHTML = '<div class="kinnitus tellimus">' + (olek.vanad.length ? '<p><strong>' + tk('Sinu tooted', 'Your products') + ':</strong> ' + tootedTekst(olek.vanad) + '</p>' + (onTellimisel(olek.vanad) ? '<p>' + tellib() + (olek.tellimus ? kaes() : hilineb()) + '</p>' : '')
+      : '<p>' + tk('<strong>Võta midagi koju kaasa.</strong> Heli paneb tooted sinu jaoks valmis.', '<strong>Take something home.</strong> Heli will have the products ready for you.') + '</p>') +
+      '<div id="valiku-koht"></div><button type="button" class="nupp vali vaike" id="tooted-nupp">' + (olek.vanad.length ? tk('Muuda tooteid', 'Change products') : tk('Vali tooted', 'Choose products')) + '</button></div>';
+    var nupp = document.getElementById('tooted-nupp');
+    function ava() {
+      document.getElementById('valiku-koht').appendChild(valik);
+      naitaTooted();
+      nupp.textContent = tk('Salvesta tooted', 'Save products');
+      nupp.classList.remove('vali');
+      nupp.onclick = salvesta;
+    }
+    function salvesta() {
+      nupp.disabled = true;
+      nupp.textContent = tk('Salvestan…', 'Saving…');
+      teade('');
+      api({ a: 'tellimus', id: PARAM.id, t: PARAM.t, tooted: valitud() }).then(function (r) {
+        nupp.disabled = false;
+        nupp.textContent = tk('Salvesta tooted', 'Save products');
+        if (!r.ok) {
+          teade(esc(r.viga), 'viga');
+          if (r.tooteViga) uuendaSeaded();
+          return;
+        }
+        paneTellimus(r.tooted);
+        history.replaceState(null, '', location.pathname + location.search); // muidu avaneks valik uuesti
+        naitaTellimus(false);
+        if (olek.tellimus) {
+          olek.tellimus.teatatud = false; // Heli paneb uued tooted valmis ja teatab uuesti
+          naitaTellimuseSeis();
+          teade(tk('Salvestatud.', 'Saved.'));
+        } else teade(tk('Salvestatud.', 'Saved.') + (!r.tooted.length ? tk(' Tooteid ei ole valitud.', ' No products are selected.') : onTellimisel(r.tooted) ? '' : tk(' Tooted ootavad sind.', ' The products will be waiting for you.')));
+        uuendaSeaded();
+      }, function () {
+        nupp.disabled = false;
+        nupp.textContent = tk('Salvesta tooted', 'Save products');
+        yhenduseViga('tellimus');
+      });
+    }
+    nupp.onclick = ava;
+    if (avatud === undefined ? location.hash === '#tooted' : avatud) ava();
+  }
+
+  function uueNupp(tellimus) {
+    if (tellimus) return '<div class="nupurida"><a class="nupp" href="?ainult=tooted">' + ikoon('kink') + tk('Telli tooteid', 'Order products') + '</a></div>';
+    return '<div class="nupurida"><a class="nupp" href="' + esc(LT.uusUrl || '?') + '">' + ikoon('kalender') + tk('Broneeri uus aeg', 'Book a new time') + '</a></div>';
+  }
+
+  /* ---------- Käivitus ---------- */
+  juur.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b || b.disabled) return;
+    if (b.dataset.toode) return muudaValik(b.dataset.toode, Number(b.dataset.n));
+    if (b.dataset.teenus) valiTeenus(b.dataset.teenus);
+    else if (b.dataset.paev) {
+      olek.paev = b.dataset.paev;
+      olek.aeg = null;
+      document.getElementById('samm-andmed').hidden = true;
+      naitaPaevad();
+    } else if (b.dataset.aeg) valiAeg(Number(b.dataset.aeg));
+    else if (b.id === 'veel' && olek.jargmine) laePaevad(olek.jargmine, true);
+  });
+  document.getElementById('vorm').addEventListener('submit', saada);
+  ['ainult-tooted', 'ka-aeg'].forEach(function (id) {
+    document.querySelector('#' + id + ' a').addEventListener('click', function (ev) {
+      ev.preventDefault(); // sama leht: valik ja andmed jäävad alles
+      var ainult = id === 'ainult-tooted';
+      history.replaceState(null, '', location.pathname + (ainult ? '?ainult=tooted' : '') + location.hash);
+      valiViis(ainult);
+      juur.scrollIntoView({ block: 'start' });
+    });
+  });
+
+  // Keele vahetus: sama broneering, tellimus või toode avaneb teises keeles.
+  var keel = document.getElementById('keel');
+  if (keel) keel.addEventListener('click', function () {
+    this.href = this.getAttribute('href').split(/[?#]/)[0] + location.search + location.hash;
+  });
+
+  /* Hinnad, teenused ja tooted tulevad Heli rakendusest. Kuni vastust ei ole, on näha lehe enda teenused ja tooteid ei ole. */
+  function uuendaSeaded() {
+    api({ a: 'seaded' }).then(function (r) {
+      if (!r.ok || !r.teenused.length) return;
+      LT.teenused = r.teenused;
+      LT.tooted = r.tooted || [];
+      if (PARAM.toode) naitaSoovitudToode();
+      document.getElementById('ainult-tooted').hidden = !LT.tooted.length || !!PARAM.id;
+      document.getElementById('telli-ootan').hidden = true;
+      if (olek.ainult && !LT.tooted.length) teade(tk('Praegu tooteid tellida ei saa.', 'You cannot order products right now.'), 'viga');
+      if (document.getElementById('valiku-koht') && document.querySelector('#valiku-koht #tootevalik')) naitaTooted();
+      else naitaTellimus();
+      if (!document.getElementById('samm-andmed').hidden) naitaTooted();
+      if (olek.teenus) {
+        var uus = teenus(olek.teenus.id);
+        if (uus) olek.teenus = uus;
+      }
+      naitaTeenused();
+      if (olek.teenus && olek.aeg && !document.getElementById('samm-andmed').hidden) naitaKokkuvote();
+      if (!olek.teenus && !olek.ainult && !PARAM.id && PARAM.teenus && teenus(PARAM.teenus)) valiTeenus(PARAM.teenus, Number(PARAM.aeg));
+    }, function () {
+      if (olek.ainult) yhenduseViga('seaded'); // broneerimisel näitab ühenduse viga vabade aegade päring
+    });
+  }
+
+  if (PARAM.ainult === 'tooted' && !PARAM.id) valiViis(true);
+  naitaTeenused();
+  uuendaSeaded();
+  if (window.LTNaidis) document.getElementById('naidise-riba').hidden = false;
+  if (PARAM.id && PARAM.t) {
+    halda();
+  } else if (!olek.ainult) {
+    // Link vabandus- või tänukirjast: vana broneeringu nimi ja kontakt on juba täidetud, kirjas valitud aeg ka.
+    if (PARAM.uuesti && PARAM.t) {
+      api({ a: 'uuesti', id: PARAM.uuesti, t: PARAM.t }).then(function (r) {
+        if (!r.ok) return;
+        olek.isik = r;
+        r.tooted.forEach(function (x) { olek.valik[x.id] = x.n; });
+        if (!document.getElementById('samm-andmed').hidden) {
+          taidaIsik();
+          naitaTooted();
+        }
+      }, function () {}); // ilma selleta saab klient andmed ise kirjutada
+    }
+    if (PARAM.teenus && teenus(PARAM.teenus)) valiTeenus(PARAM.teenus, Number(PARAM.aeg));
+  }
+})();
+</script>
+</body>
+</html>

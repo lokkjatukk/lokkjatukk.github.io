@@ -7,10 +7,12 @@
 <meta name="description" content="Heli Rembel, meestejuuksur Tartu kesklinnas: Riia tn 11, 51010 Tartu, +372 5300 6018. Broneeri aeg veebis, maksa pärast teenust.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://lokkjatukk.github.io/">
+<link rel="alternate" hreflang="et" href="https://lokkjatukk.github.io/"><link rel="alternate" hreflang="en" href="https://lokkjatukk.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://lokkjatukk.github.io/">
 <link rel="icon" href="pildid/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#FAF7F2">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="et_EE">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:site_name" content="Heli Rembel">
 <meta property="og:title" content="Heli Rembel — meestejuuksur Tartu kesklinnas">
 <meta property="og:description" content="Heli Rembel, meestejuuksur Tartu kesklinnas: Riia tn 11, 51010 Tartu, +372 5300 6018. Broneeri aeg veebis, maksa pärast teenust.">
@@ -20,7 +22,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fondid/fondid.css">
-<link rel="stylesheet" href="stiil.css?v=97fe08d6">
+<link rel="stylesheet" href="stiil.css?v=d4925a26">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HairSalon", "name": "Heli Rembel, meestejuuksur", "alternateName": "Lokk ja Tukk", "employee": {"@type": "Person", "name": "Heli Rembel", "jobTitle": "Meestejuuksur"}, "legalName": "Lokk ja Tukk OÜ", "url": "https://lokkjatukk.github.io/", "image": "https://lokkjatukk.github.io/pildid/og.png", "logo": "https://lokkjatukk.github.io/pildid/logo.svg", "telephone": "+37253006018", "address": {"@type": "PostalAddress", "streetAddress": "Riia tn 11", "addressLocality": "Tartu", "postalCode": "51010", "addressCountry": "EE"}, "geo": {"@type": "GeoCoordinates", "latitude": 58.37457, "longitude": 26.72207}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Lokk%20ja%20Tukk%2C%20Riia%20tn%2011%2C%2051010%20Tartu&query_place_id=ChIJ20ZT3r4360YRDwhdM4bDNag", "paymentAccepted": "Sularaha, Pangakaart, Apple Pay, Google Pay, Pangaülekanne", "currenciesAccepted": "EUR"}</script>
 </head>
 <body>
@@ -35,6 +37,7 @@
       <a href="#asukoht">Asukoht</a>
       <a class="nupp vaike" href="broneeri/"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Broneeri aeg</a>
     </nav>
+    <a class="keel" id="keel" href="en/" hreflang="en" lang="en" aria-label="English"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span class="pikk">English</span><span class="lyhike">EN</span></a>
     <a class="paistel" href="tel:+37253006018" aria-label="Helista +372 5300 6018"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.5 4-2 1.3a11 11 0 0 0 6.5 6.5l1.3-2 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg><span>+372 5300 6018</span></a>
   </div>
 </header>
@@ -146,7 +149,7 @@
     <div class="kes"><img src="pildid/logo-mark-hele.svg" alt="" width="100" height="60">
       <div><strong>Heli Rembel</strong><span>Meestejuuksur</span></div></div>
     <div class="andmed"><a class="telefoninr" href="tel:+37253006018">+372 5300 6018</a><br>
-      Riia tn 11, 51010 Tartu · <a href="privaatsus/">Privaatsus</a><br>
+      Riia tn 11, 51010 Tartu · <a href="privaatsus/">Privaatsus</a> · <a class="keel" href="en/" hreflang="en" lang="en" aria-label="English"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span class="pikk">English</span><span class="lyhike">EN</span></a><br>
       <small>Lokk ja Tukk OÜ, registrikood 14940468</small></div>
     
   </div>
@@ -167,18 +170,21 @@
   var el = document.getElementById('tooaeg');
   var api = window.LT_API || (el && el.dataset.api);
   if (!el || !api) return;
-  var NP = { E: 'Esmaspäev', T: 'Teisipäev', K: 'Kolmapäev', N: 'Neljapäev', R: 'Reede', L: 'Laupäev', P: 'Pühapäev' };
+  var EN = document.documentElement.lang === 'en';
+  var NP = EN ? { E: 'Monday', T: 'Tuesday', K: 'Wednesday', N: 'Thursday', R: 'Friday', L: 'Saturday', P: 'Sunday' }
+    : { E: 'Esmaspäev', T: 'Teisipäev', K: 'Kolmapäev', N: 'Neljapäev', R: 'Reede', L: 'Laupäev', P: 'Pühapäev' };
+  var KUUD = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   fetch(api + '?a=tooaeg&paevi=7').then(function (r) { return r.json(); }).then(function (r) {
     if (!r.ok) return;
     var read = r.paevad.map(function (p) {
       var o = p.kuupaev.split('-');
-      return '<li><span>' + NP[p.nadalapaev] + ' ' + Number(o[2]) + '.' + Number(o[1]) + '.</span><span>' +
-        (p.ajad.length ? p.ajad.join(', ') : 'suletud') + '</span></li>';
+      return '<li><span>' + NP[p.nadalapaev] + ' ' + (EN ? Number(o[2]) + ' ' + KUUD[o[1] - 1] : Number(o[2]) + '.' + Number(o[1]) + '.') + '</span><span>' +
+        (p.ajad.length ? p.ajad.join(', ') : EN ? 'closed' : 'suletud') + '</span></li>';
     }).join('');
-    el.innerHTML = '<p><strong>Lahtiolekuajad järgmisel 7 päeval</strong></p><ul class="ajad">' + read + '</ul>' +
-      '<p>Vabad ajad näed broneerimislehelt.</p>';
+    el.innerHTML = '<p><strong>' + (EN ? 'Opening hours for the next 7 days' : 'Lahtiolekuajad järgmisel 7 päeval') + '</strong></p><ul class="ajad">' + read + '</ul>' +
+      '<p>' + (EN ? 'See the free times on the booking page.' : 'Vabad ajad näed broneerimislehelt.') + '</p>';
   }).catch(function () {});
-  fetch(api + '?a=seaded').then(function (r) { return r.json(); }).then(function (r) {
+  fetch(api + '?a=seaded' + (EN ? '&keel=en' : '')).then(function (r) { return r.json(); }).then(function (r) {
     var ul = document.querySelector('.teenused');
     if (!r.ok || !r.teenused.length || !ul) return;
     var vanad = {};
@@ -218,8 +224,8 @@
         li.querySelector('.hind').classList.toggle('hinnata', t.hindArv === null);
         li.querySelector('em').hidden = t.olek !== 'otsas';
         var telli = li.querySelector('a');
-        telli.href = 'broneeri/?ainult=tooted&toode=' + encodeURIComponent(t.id);
-        telli.setAttribute('aria-label', 'Telli: ' + t.nimi);
+        telli.href = (EN ? 'book/' : 'broneeri/') + '?ainult=tooted&toode=' + encodeURIComponent(t.id);
+        telli.setAttribute('aria-label', (EN ? 'Order: ' : 'Telli: ') + t.nimi);
         ul.appendChild(li);
       });
     });
