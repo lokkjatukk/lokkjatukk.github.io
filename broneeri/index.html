@@ -510,7 +510,8 @@ if (location.hash === '#naidis') (function () {
       (r.tooted && r.tooted.length ? '<p>Sinu jaoks pannakse valmis: <strong>' + tootedTekst(r.tooted) + '</strong>.</p>' : '') +
       (window.LTNaidis ? '<p><strong>See oli näidis.</strong> Broneeringut ei tekkinud ja kirja ei saadetud. Päris süsteem saadab nüüd kinnituse e-postile.</p>' : r.kiri === false
         ? '<p>Kinnituskiri aadressile <strong>' + esc(r.epost) + '</strong> läheb teele hiljem. Aeg on sinu jaoks kinni. <a href="?id=' + encodeURIComponent(r.id) + '&amp;t=' + encodeURIComponent(r.voti) + '">Selle lingiga</a> saad aega muuta või tühistada.</p>'
-        : '<p>Saatsime kinnituse aadressile <strong>' + esc(r.epost) + '</strong>. Kirjas on link, millega saad aega muuta või tühistada. Kui kirja ei tule, vaata rämpsposti kausta.</p>') +
+        : '<p>Saatsime kinnituse aadressile <strong>' + esc(r.epost) + '</strong>. <strong>Kui kirja ei tule, vaata rämpsposti kausta</strong> ja märgi kiri seal turvaliseks. Siis jõuab ka meeldetuletus kohale.</p>' +
+          '<p><a href="?id=' + encodeURIComponent(r.id) + '&amp;t=' + encodeURIComponent(r.voti) + '">Selle lingiga</a> saad aega muuta või tühistada.</p>') +
       '<p>Maksad kohapeal pärast teenust.</p>' +
       '<div class="nupurida"><a class="nupp" href="' + esc(kalendriLink(r)) + '" target="_blank" rel="noopener">' + ikoon('kalender') + 'Lisa kalendrisse</a>' +
       (LT.avaleht ? '<a class="nupp vali" href="' + esc(LT.avaleht) + '">Avalehele</a>' : '') + '</div>';
