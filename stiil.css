@@ -223,6 +223,7 @@ h3 { font-size: 21px; font-weight: 600; }
 .vkaart a:hover { text-decoration: underline; }
 .vnupud { display: grid; gap: 12px; margin-top: 22px; }
 .vnupud .nupp { width: 100%; }
+.vnupud .vihje { margin: -4px 8px 0; text-align: center; font-size: 14px; color: var(--hall); }
 .vlingid { margin-top: 26px; display: grid; gap: 10px; }
 .vlingid a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; background: var(--liiv); border-radius: 16px; text-decoration: none; color: var(--pruun); font-weight: 700; }
 .vlingid a:hover { background: var(--liiv-hele); }
