@@ -169,6 +169,12 @@ h3 { font-size: 21px; font-weight: 600; }
 .kaart p { margin: 0 0 12px; }
 .kaart a { font-weight: 700; }
 .kaart .nupp { margin-top: 4px; }
+.kaart .nupurida { margin-top: 0; }
+.kaardipilt { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--joon); transition: box-shadow .15s; }
+.kaardipilt:hover { box-shadow: var(--vari); }
+.kaardipilt img { display: block; width: 100%; height: auto; }
+.kaart .kaardiallikas { margin: 4px 0 14px; font-size: 12px; color: var(--hall); text-align: right; }
+.kaart .kaardiallikas a { font-weight: 400; color: inherit; }
 .ajad { margin: 0 0 12px; padding: 0; list-style: none; }
 .ajad li { display: flex; justify-content: space-between; border-bottom: 1px dashed #d6c9b6; padding: 6px 0; }
 @media (max-width: 760px) { .kaks { grid-template-columns: 1fr; } }
@@ -221,6 +227,7 @@ h3 { font-size: 21px; font-weight: 600; }
 .vkaart ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .vkaart li { display: flex; align-items: center; gap: 12px; font-size: 17px; }
 .vkaart li .ikoon { color: var(--salvei); }
+.vkaart .sissepaas { margin: 6px 0 0 34px; font-size: 14px; color: #D8CDC1; }
 .vkaart a { color: var(--kreem); text-decoration: none; overflow-wrap: anywhere; }
 .vkaart a:hover { text-decoration: underline; }
 .vnupud { display: grid; gap: 12px; margin-top: 22px; }
