@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fondid/fondid.css">
-<link rel="stylesheet" href="stiil.css?v=4ff0d436">
+<link rel="stylesheet" href="stiil.css?v=87c0d5ac">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HairSalon", "name": "Heli Rembel, meestejuuksur", "alternateName": "Lokk ja Tukk", "employee": {"@type": "Person", "name": "Heli Rembel", "jobTitle": "Meestejuuksur"}, "legalName": "Lokk ja Tukk OÜ", "url": "https://lokkjatukk.github.io/", "image": "https://lokkjatukk.github.io/pildid/og.png", "logo": "https://lokkjatukk.github.io/pildid/logo.svg", "telephone": "+37253006018", "address": {"@type": "PostalAddress", "streetAddress": "Riia tn 11", "addressLocality": "Tartu", "postalCode": "51010", "addressCountry": "EE"}, "paymentAccepted": "Sularaha, Pangakaart, Apple Pay, Google Pay, Pangaülekanne", "currenciesAccepted": "EUR"}</script>
 </head>
 <body>
@@ -72,7 +72,7 @@
   <div class="sisu">
     <span class="silt">Tooted</span>
     <h2>Võta koju kaasa</h2>
-    <p class="ava">Vali tooted broneerimisel juurde. Heli paneb need sinu jaoks valmis ja maksad kohapeal.</p>
+    <p class="ava">Vali tooted broneerimisel juurde. Heli paneb need sinu jaoks valmis ja maksad kohapeal. Kui toode on otsas, saad selle ette tellida.</p>
     <div class="tooteryhmad"><div class="tooteryhm" data-ryhm="hooldus"><h3><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="17.5" r="3"/><circle cx="17.5" cy="17.5" r="3"/><path d="M8.6 15.4 19 4M15.4 15.4 5 4"/></svg>Juuksed ja habe</h3><ul><li class="toode tulekul"><span class="ring"><svg class="ikoon" aria-hidden="true"><use href="#t-oli"/></svg></span><span class="kes"><strong>Habemeõli</strong><small>Pehme habe ja rahulik nahk.</small></span><span class="hind">Peagi müügil</span></li><li class="toode tulekul"><span class="ring"><svg class="ikoon" aria-hidden="true"><use href="#t-pudel"/></svg></span><span class="kes"><strong>Šampoon meestele</strong><small>Igapäevaseks pesuks.</small></span><span class="hind">Peagi müügil</span></li><li class="toode tulekul"><span class="ring"><svg class="ikoon" aria-hidden="true"><use href="#t-sprei"/></svg></span><span class="kes"><strong>Tekstuurisprei</strong><small>Hoiab soengut ja annab kohevust.</small></span><span class="hind">Peagi müügil</span></li></ul></div><div class="tooteryhm" data-ryhm="kingitus"><h3><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5M12 8.5v12M12 8.5S10.8 4 8.4 4a2.2 2.2 0 0 0 0 4.5zM12 8.5S13.2 4 15.6 4a2.2 2.2 0 0 1 0 4.5z"/></svg>Kingitused kallimale</h3><ul><li class="toode tulekul"><span class="ring"><svg class="ikoon" aria-hidden="true"><use href="#t-pudel"/></svg></span><span class="kes"><strong>Šampoon naistele</strong><small></small></span><span class="hind">Peagi müügil</span></li><li class="toode tulekul"><span class="ring"><svg class="ikoon" aria-hidden="true"><use href="#t-pudel"/></svg></span><span class="kes"><strong>Palsam naistele</strong><small></small></span><span class="hind">Peagi müügil</span></li><li class="toode tulekul"><span class="ring"><svg class="ikoon" aria-hidden="true"><use href="#t-kink"/></svg></span><span class="kes"><strong>Kinkekomplekt</strong><small>Šampoon ja palsam kingikarbis.</small></span><span class="hind">Peagi müügil</span></li></ul></div></div>
     <p class="nupurida toodetenupp"><a class="nupp vali" href="broneeri/"><svg class="ikoon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Broneeri ja vali tooted</a></p>
   </div>
@@ -209,7 +209,19 @@
         li.querySelector('use').setAttribute('href', '#t-' + t.ikoon);
         li.querySelector('strong').textContent = t.nimi;
         li.querySelector('small').textContent = t.kirjeldus;
-        li.querySelector('.hind').textContent = t.olek === 'tulekul' ? 'Peagi müügil' : t.olek === 'otsas' ? t.hind + ' · otsas' : t.hind;
+        li.querySelector('.hind').textContent = t.olek === 'tulekul' ? 'Peagi müügil' : t.hind;
+        if (t.olek === 'otsas') {
+          // Otsas toote saab tellida koos ajaga. Broneerimisleht avaneb nii, et toode on juba valitud.
+          var otsas = document.createElement('em');
+          otsas.textContent = 'Praegu otsas, tellime sinu jaoks';
+          li.querySelector('.kes').appendChild(otsas);
+          var telli = document.createElement('a');
+          telli.className = 'nupp vaike';
+          telli.href = 'broneeri/?toode=' + encodeURIComponent(t.id);
+          telli.textContent = 'Telli';
+          telli.setAttribute('aria-label', 'Telli: ' + t.nimi);
+          li.appendChild(telli);
+        }
         ul.appendChild(li);
       });
     });

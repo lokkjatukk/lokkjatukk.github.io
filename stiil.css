@@ -135,8 +135,10 @@ h3 { font-size: 21px; font-weight: 600; }
 .toode strong, .toode small, .tooterida strong, .tooterida small, .tooterida b { display: block; }
 .toode strong { font-size: 17px; } .toode small, .tooterida small { font-size: 14px; color: var(--hall); }
 .toode .hind { background: var(--kohv); color: var(--kreem); border-radius: 999px; padding: 4px 14px; font-weight: 700; white-space: nowrap; }
-.toode.tulekul .hind, .toode.otsas .hind { background: var(--liiv); color: var(--hall); font-size: 14px; }
-.toode.otsas { opacity: .75; }
+.toode.tulekul .hind { background: var(--liiv); color: var(--hall); font-size: 14px; }
+.toode em, .tooterida em { display: block; font-style: normal; font-size: 14px; color: var(--kohv); }
+.toode .nupp { flex: none; }
+@media (max-width: 520px) { .toode.otsas { flex-wrap: wrap; } .toode.otsas .kes { flex: 1 1 calc(100% - 180px); } .toode.otsas .nupp { flex: 1 1 100%; } }
 .toodetenupp { margin: 26px 0 0; }
 
 /* Kuidas see käib */
@@ -283,10 +285,11 @@ h3 { font-size: 21px; font-weight: 600; }
 .kogus { display: flex; align-items: center; gap: 4px; } .kogus button { width: 44px; padding: 0; font-size: 20px; line-height: 1; } .kogus button:disabled { opacity: .35; cursor: default; }
 .kogus output { min-width: 26px; text-align: center; font-weight: 700; font-size: 18px; }
 .summa { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--joon); font-size: 15px; }
+.soovitud { background: var(--liiv); border-radius: 14px; padding: 14px 16px; margin: 0 0 18px; } .soovitud p { margin: 0; } .soovitud .vaike { margin-top: 6px; }
+#tootevalik .tellimisel { margin: 6px 0 0; font-size: 14px; color: var(--hall); }
 #halda-tooted .tellimus { margin: 0 0 18px; } .samm a[href^='tel:'] { white-space: nowrap; }
 .tellimus #tootevalik { background: #fff; margin: 0 0 14px; }
 .naidiseriba { background: #FFEFAE; color: #5A4300; border-radius: 14px; padding: 12px 16px; margin-bottom: 22px; font-size: 15px; } .naidiseriba a { color: inherit; font-weight: 700; }
-#vorm .linnuke { display: flex; align-items: center; gap: 10px; font-weight: 400; color: var(--hall); font-size: 14px; } #vorm .linnuke input { width: 22px; height: 22px; accent-color: var(--salvei-tume); flex: none; }
 
 /* Tagasiside leht */
 .tarnid { border: 0; padding: 0; margin: 0; display: flex; gap: 4px; justify-content: center; }

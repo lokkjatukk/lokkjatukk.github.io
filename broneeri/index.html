@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../fondid/fondid.css">
-<link rel="stylesheet" href="../stiil.css?v=4ff0d436">
+<link rel="stylesheet" href="../stiil.css?v=87c0d5ac">
 
 </head>
 <body>
@@ -38,6 +38,7 @@
   <h1>Broneeri aeg</h1>
   <p class="juhatus">Vali teenus ja sobiv aeg. Maksad kohapeal pärast teenust. Aja muutmine ja tühistamine on tasuta.</p>
   <section class="samm" id="haldus" hidden></section>
+  <div class="soovitud" id="soovitud-toode" hidden></div>
   <section class="samm" id="samm-teenus">
     <h2><span class="nr">1</span><span id="pealkiri-teenus">Vali teenus</span></h2>
     <div class="valikud" id="teenused"></div>
@@ -58,8 +59,7 @@
       <label><span class="lt">Märkus <i>(ei ole kohustuslik)</i></span><textarea name="markus" rows="3" maxlength="500"></textarea></label>
       <fieldset class="tooted" id="tootevalik" hidden></fieldset>
       <div class="peidus" aria-hidden="true"><label>Veebileht<input name="veebileht" tabindex="-1" autocomplete="off"></label></div>
-      <p class="vaike">Kinnitus ja meeldetuletus tulevad e-postile. Kirjas võib olla ka meie toodete pakkumine (<a href="../privaatsus/">privaatsus</a>).</p>
-      <label class="linnuke"><input type="checkbox" name="pakkumisteta"><span>Ma ei soovi kirjades tootepakkumisi</span></label>
+      <p class="vaike">Kinnitus ja meeldetuletus tulevad e-postile (<a href="../privaatsus/">privaatsus</a>).</p>
       <button class="nupp" id="kinnita" type="submit">Kinnita broneering</button>
     </form>
   </section>
@@ -79,12 +79,12 @@ if (location.hash === '#naidis') (function () {
   var tooted = [
     { id: 'n1', ryhm: 'hooldus', nimi: 'Habemeõli', kirjeldus: 'Pehme habe ja rahulik nahk.', hindArv: 14, vaba: 4, ikoon: 'oli' },
     { id: 'n2', ryhm: 'hooldus', nimi: 'Šampoon meestele', kirjeldus: 'Igapäevaseks pesuks.', hindArv: 12.5, vaba: 6, ikoon: 'pudel' },
-    { id: 'n3', ryhm: 'hooldus', nimi: 'Tekstuurisprei', kirjeldus: 'Hoiab soengut ja annab kohevust.', hindArv: 16, vaba: 2, ikoon: 'sprei' },
+    { id: 'n3', ryhm: 'hooldus', nimi: 'Tekstuurisprei', kirjeldus: 'Hoiab soengut ja annab kohevust.', hindArv: 16, vaba: 0, ikoon: 'sprei' },
     { id: 'n4', ryhm: 'kingitus', nimi: 'Kinkekomplekt', kirjeldus: 'Šampoon ja palsam kingikarbis.', hindArv: 29, vaba: 3, ikoon: 'kink' },
   ];
   tooted.forEach(function (t) {
     t.hind = (t.hindArv % 1 ? t.hindArv.toFixed(2).replace('.', ',') : t.hindArv) + ' €';
-    t.olek = 'olemas';
+    t.olek = t.vaba > 0 ? 'olemas' : 'otsas';
   });
   var teenused = window.LT.teenused.map(function (t, i) { return Object.assign({}, t, { hind: [20, 30, 15][i % 3] + ' €' }); });
   function paevad() {
@@ -115,7 +115,7 @@ if (location.hash === '#naidis') (function () {
           new Date(k.algus).toLocaleTimeString('et-EE', { hour: '2-digit', minute: '2-digit' }),
         tooted: (k.tooted || []).map(function (x) {
           var p = tooted.filter(function (y) { return y.id === x.id; })[0];
-          return { id: p.id, nimi: p.nimi, n: x.n, h: p.hindArv };
+          return { id: p.id, nimi: p.nimi, n: x.n, h: p.hindArv, t: Math.max(0, x.n - p.vaba) };
         }),
       };
     }
@@ -163,7 +163,7 @@ if (location.hash === '#naidis') (function () {
       valikud = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(k) };
     }
     // Kordust lubab ainult päring, mis teist korda midagi juurde ei tee. Broneeringul on selleks tunnus „paring“.
-    var kordub = get || k.a === 'broneeri' || k.a === 'tellimus' || k.a === 'loobu';
+    var kordub = get || k.a === 'broneeri' || k.a === 'tellimus';
     return fetch(url, valikud).then(vastus).catch(function (err) {
       if (!kordub) throw err;
       return new Promise(function (ok) {
@@ -221,7 +221,22 @@ if (location.hash === '#naidis') (function () {
         '<span class="lisa"><span class="kestus">' + ikoon('kell') + esc(t.kestus) + '</span><span class="hind">' + esc(t.hind) + '</span></span>' +
         '</button>';
     }).join('');
-    document.getElementById('teenused').innerHTML = html;
+    var el = document.getElementById('teenused');
+    var uus = document.createElement('div');
+    uus.innerHTML = html;
+    var samad = el.children.length === uus.children.length && Array.prototype.every.call(uus.children, function (b, i) { return b.dataset.teenus === el.children[i].dataset.teenus; });
+    if (!samad) {
+      el.innerHTML = html;
+      return;
+    }
+    // Samad teenused: muudan ainult tekste. Kui nupp vahetuks sõrme all (hinnad tulevad skriptist), läheks vajutus kaduma.
+    Array.prototype.forEach.call(uus.children, function (b, i) {
+      var vana = el.children[i];
+      vana.setAttribute('aria-pressed', b.getAttribute('aria-pressed'));
+      ['.nimi', '.kestus', '.hind'].forEach(function (q) {
+        if (vana.querySelector(q).innerHTML !== b.querySelector(q).innerHTML) vana.querySelector(q).innerHTML = b.querySelector(q).innerHTML;
+      });
+    });
   }
 
   /** soov: aeg, mille klient valis kirjas (millisekundid). */
@@ -361,22 +376,26 @@ if (location.hash === '#naidis') (function () {
   function euro(x) {
     return (x % 1 ? x.toFixed(2).replace('.', ',') : x) + ' €';
   }
-  function vanaKogus(id) {
-    return olek.vanad.reduce(function (s, x) { return x.id === id ? x.n : s; }, 0);
+  /** Selle broneeringu jaoks juba laost kõrvale pandud. */
+  function omaLaost(id) {
+    return olek.vanad.reduce(function (s, x) { return x.id === id ? x.n - (x.t || 0) : s; }, 0);
   }
-  /** Tooted, mida saab praegu valida: laos olemas või juba selle broneeringu küljes. */
+  /** Tooted, mida saab valida. laos: mitu tükki klient kohe kätte saab. Mis on sellest rohkem, selle tellib Heli juurde. */
   function valitavad() {
     var loend = LT.tooted.map(function (t) {
-      return Object.assign({}, t, { max: Math.min(9, t.vaba + vanaKogus(t.id)) });
-    }).filter(function (t) { return t.max > 0; });
-    olek.vanad.forEach(function (x) {
+      return Object.assign({}, t, { max: 9, laos: t.vaba + omaLaost(t.id) });
+    });
+    olek.vanad.forEach(function (x) { // Heli võttis toote kodulehelt ära, aga klient oli selle juba tellinud
       if (loend.some(function (t) { return t.id === x.id; })) return;
-      loend.push({ id: x.id, ryhm: 'hooldus', nimi: x.nimi, kirjeldus: '', hind: euro(x.h), hindArv: x.h, ikoon: 'pudel', max: x.n });
+      loend.push({ id: x.id, ryhm: 'hooldus', nimi: x.nimi, kirjeldus: '', hind: euro(x.h), hindArv: x.h, ikoon: 'pudel', max: x.n, laos: omaLaost(x.id) });
     });
     return loend;
   }
   function valitud() {
-    return valitavad().filter(function (t) { return olek.valik[t.id] > 0; }).map(function (t) { return { id: t.id, n: Math.min(olek.valik[t.id], t.max) }; });
+    return valitavad().filter(function (t) { return olek.valik[t.id] > 0; }).map(function (t) {
+      var n = Math.min(olek.valik[t.id], t.max);
+      return n > t.laos ? { id: t.id, n: n, telli: true } : { id: t.id, n: n };
+    });
   }
   function naitaTooted() {
     var el = document.getElementById('tootevalik');
@@ -384,18 +403,23 @@ if (location.hash === '#naidis') (function () {
     el.hidden = !loend.length;
     if (!loend.length) return;
     var summa = 0;
+    var tellida = false;
     el.innerHTML = '<legend>Võta midagi koju kaasa</legend><p class="valikuline">Soovi korral. Võid ka vahele jätta.</p>' + Object.keys(LT.ryhmad).map(function (ryhm) {
       var omad = loend.filter(function (t) { return t.ryhm === ryhm; });
       return omad.length ? '<h3>' + esc(LT.ryhmad[ryhm]) + '</h3>' + omad.map(function (t) {
         var n = Math.min(olek.valik[t.id] || 0, t.max);
+        var puudu = n - t.laos; // selle osa tellib Heli juurde
+        if (puudu > 0) tellida = true;
         summa += n * t.hindArv;
         return '<div class="tooterida' + (n ? ' valitud' : '') + '"><span class="ring">' + ikoon(t.ikoon) + '</span>' +
-          '<span class="kes"><strong>' + esc(t.nimi) + '</strong><small>' + esc(t.kirjeldus) + '</small><b>' + esc(t.hind) + '</b></span>' +
+          '<span class="kes"><strong>' + esc(t.nimi) + '</strong><small>' + esc(t.kirjeldus) + '</small><b>' + esc(t.hind) + '</b>' +
+          (puudu > 0 ? '<em>' + (t.laos > 0 ? 'Laos on ' + t.laos + ', tellime ' + puudu : 'Tellime sinu jaoks') + '</em>' : t.laos > 0 ? '' : '<em>Praegu otsas</em>') + '</span>' +
           (n ? '<span class="kogus"><button type="button" data-toode="' + esc(t.id) + '" data-n="-1" aria-label="Üks vähem: ' + esc(t.nimi) + '">−</button><output>' + n + '</output>' +
             '<button type="button" data-toode="' + esc(t.id) + '" data-n="1" aria-label="Üks rohkem: ' + esc(t.nimi) + '"' + (n >= t.max ? ' disabled' : '') + '>+</button></span>'
-            : '<button type="button" class="lisatoode" data-toode="' + esc(t.id) + '" data-n="1" aria-label="Lisa: ' + esc(t.nimi) + '">Lisa</button>') + '</div>';
+            : '<button type="button" class="lisatoode" data-toode="' + esc(t.id) + '" data-n="1" aria-label="' + (t.laos > 0 ? 'Lisa: ' : 'Telli: ') + esc(t.nimi) + '">' + (t.laos > 0 ? 'Lisa' : 'Telli') + '</button>') + '</div>';
       }).join('') : '';
-    }).join('') + (summa ? '<p class="summa">Tooted kokku <strong>' + esc(euro(summa)) + '</strong>. Maksad kohapeal koos teenusega.</p>' : '');
+    }).join('') + (summa ? '<p class="summa">Tooted kokku <strong>' + esc(euro(summa)) + '</strong>. Maksad kohapeal, kui toote kätte saad.</p>' : '') +
+      (tellida ? '<p class="tellimisel">Mida laos ei ole, selle tellib Heli sinu jaoks. Kui toode ei jõua sinu ajaks kohale, annab ta sulle teada.</p>' : '');
   }
   function muudaValik(id, n) {
     olek.valik[id] = Math.max(0, (olek.valik[id] || 0) + n);
@@ -404,7 +428,21 @@ if (location.hash === '#naidis') (function () {
     if (b) b.focus({ preventScroll: true });
   }
   function tootedTekst(read) {
-    return read.map(function (x) { return esc(x.nimi) + (x.n > 1 ? ' × ' + x.n : '') + ' (' + esc(euro(x.h * x.n)) + ')'; }).join(', ');
+    return read.map(function (x) {
+      return esc(x.nimi) + (x.n > 1 ? ' × ' + x.n : '') + ' (' + esc(euro(x.h * x.n)) + (!x.t ? '' : x.t < x.n ? ', ' + x.t + ' tellimisel' : ', tellimisel') + ')';
+    }).join(', ');
+  }
+  function onTellimisel(read) { return read.some(function (x) { return x.t > 0; }); }
+
+  /** Avalehe nupp „Telli“ (?toode=…): toode on kohe valitud. Tellimus käib koos ajaga, sest klient saab toote kätte ja maksab kohapeal. */
+  function naitaSoovitudToode() {
+    var t = LT.tooted.filter(function (x) { return x.id === PARAM.toode; })[0];
+    var el = document.getElementById('soovitud-toode');
+    if (!t || PARAM.id || !el.hidden) return;
+    olek.valik[t.id] = olek.valik[t.id] || 1;
+    el.innerHTML = '<p><strong>' + esc(t.nimi) + ' (' + esc(t.hind) + ') on valitud.</strong> ' + (t.vaba > 0 ? 'Heli paneb selle sinu jaoks valmis.' : 'Heli tellib selle sinu jaoks.') +
+      ' Vali nüüd teenus ja aeg. Toote saad kätte ja maksad kohapeal.</p><p class="vaike">Soovid ainult toodet? Helista Helile: <a href="tel:' + esc(LT.telefon.replace(/\s/g, '')) + '">' + esc(LT.telefon) + '</a>.</p>';
+    el.hidden = false;
   }
 
   /* ---------- 3. Andmed ---------- */
@@ -461,7 +499,6 @@ if (location.hash === '#naidis') (function () {
     };
     if (olek.asendab) k.asendab = olek.asendab;
     if (!document.getElementById('tootevalik').hidden) k.tooted = valitud();
-    if (v.elements.pakkumisteta.checked) k.pakkumisteta = true;
     k.paring = paringuTunnus(k);
     nupp.disabled = true;
     var tekst = nupp.textContent;
@@ -507,7 +544,7 @@ if (location.hash === '#naidis') (function () {
       '<h2>' + (r.muudetud ? 'Aeg on muudetud!' : 'Aeg on broneeritud!') + '</h2>' +
       '<p class="suur">' + esc(r.aegTekstina) + '</p>' +
       '<p>' + esc(r.teenus) + ' · ' + esc(LT.aadress) + '</p>' +
-      (r.tooted && r.tooted.length ? '<p>Sinu jaoks pannakse valmis: <strong>' + tootedTekst(r.tooted) + '</strong>.</p>' : '') +
+      (r.tooted && r.tooted.length ? '<p>Sinu tooted: <strong>' + tootedTekst(r.tooted) + '</strong>.' + (onTellimisel(r.tooted) ? ' Heli tellib puuduva toote. Kui see ei jõua sinu ajaks kohale, annab ta sulle teada.' : ' Heli paneb need sinu jaoks valmis.') + '</p>' : '') +
       (window.LTNaidis ? '<p><strong>See oli näidis.</strong> Broneeringut ei tekkinud ja kirja ei saadetud. Päris süsteem saadab nüüd kinnituse e-postile.</p>' : r.kiri === false
         ? '<p>Kinnituskiri aadressile <strong>' + esc(r.epost) + '</strong> läheb teele hiljem. Aeg on sinu jaoks kinni. <a href="?id=' + encodeURIComponent(r.id) + '&amp;t=' + encodeURIComponent(r.voti) + '">Selle lingiga</a> saad aega muuta või tühistada.</p>'
         : '<p>Saatsime kinnituse aadressile <strong>' + esc(r.epost) + '</strong>. <strong>Kui kirja ei tule, vaata rämpsposti kausta</strong> ja märgi kiri seal turvaliseks. Siis jõuab ka meeldetuletus kohale.</p>' +
@@ -596,14 +633,14 @@ if (location.hash === '#naidis') (function () {
     read.forEach(function (x) { olek.valik[x.id] = x.n; });
   }
 
-  /** Tooted broneeringu haldamise lehel: mis on tellitud, ja valik kohe avatuna, kui klient tuli kirja nupust „Vali tooted juurde“. */
+  /** Tooted broneeringu haldamise lehel: mis on tellitud, ja valik kohe avatuna, kui klient tuli kirja lingist „Muuda tooteid“. */
   function naitaTellimus(avatud) {
     var el = document.getElementById('halda-tooted');
     if (!el || olek.asendab) return;
     var valik = document.getElementById('tootevalik');
     document.getElementById('vorm').insertBefore(valik, document.querySelector('#vorm .peidus')); // et innerHTML seda ära ei kustutaks
     if (!olek.vanad.length && !valitavad().length) { el.innerHTML = ''; return; }
-    el.innerHTML = '<div class="kinnitus tellimus">' + (olek.vanad.length ? '<p><strong>Sinu tooted:</strong> ' + tootedTekst(olek.vanad) + '</p>' : '<p><strong>Võta midagi koju kaasa.</strong> Heli paneb tooted sinu jaoks valmis.</p>') +
+    el.innerHTML = '<div class="kinnitus tellimus">' + (olek.vanad.length ? '<p><strong>Sinu tooted:</strong> ' + tootedTekst(olek.vanad) + '</p>' + (onTellimisel(olek.vanad) ? '<p>Heli tellib puuduva toote. Kui see ei jõua sinu ajaks kohale, annab ta sulle teada.</p>' : '') : '<p><strong>Võta midagi koju kaasa.</strong> Heli paneb tooted sinu jaoks valmis.</p>') +
       '<div id="valiku-koht"></div><button type="button" class="nupp vali vaike" id="tooted-nupp">' + (olek.vanad.length ? 'Muuda tooteid' : 'Vali tooted') + '</button></div>';
     var nupp = document.getElementById('tooted-nupp');
     function ava() {
@@ -628,7 +665,7 @@ if (location.hash === '#naidis') (function () {
         paneTellimus(r.tooted);
         history.replaceState(null, '', location.pathname + location.search); // muidu avaneks valik uuesti
         naitaTellimus(false);
-        teade(r.tooted.length ? 'Salvestatud. Tooted ootavad sind.' : 'Salvestatud. Tooteid ei ole valitud.');
+        teade(r.tooted.length ? 'Salvestatud.' + (onTellimisel(r.tooted) ? '' : ' Tooted ootavad sind.') : 'Salvestatud. Tooteid ei ole valitud.');
         uuendaSeaded();
       }, function () {
         nupp.disabled = false;
@@ -638,22 +675,6 @@ if (location.hash === '#naidis') (function () {
     }
     nupp.onclick = ava;
     if (avatud === undefined ? location.hash === '#tooted' : avatud) ava();
-  }
-
-  /** Link kirja lõpus: „Loobu siin“. */
-  function loobu() {
-    var h = document.getElementById('haldus');
-    h.hidden = false;
-    h.innerHTML = '<p class="ootan">Salvestan…</p>';
-    document.getElementById('samm-teenus').hidden = true;
-    document.querySelector('#broneeri h1').textContent = 'Tootepakkumised';
-    api({ a: 'loobu', id: PARAM.id, t: PARAM.t }).then(function (r) {
-      h.innerHTML = r.ok ? '<h2>Selge, pakkumisi enam ei tule</h2><p>Broneeringu kinnitused ja meeldetuletused saad edasi.</p>' + uueNupp()
-        : '<h2>Ei õnnestunud</h2><p>' + esc(r.viga) + '</p>' + uueNupp();
-    }, function () {
-      h.innerHTML = '';
-      yhenduseViga('loobu');
-    });
   }
 
   function uueNupp() {
@@ -682,6 +703,7 @@ if (location.hash === '#naidis') (function () {
       if (!r.ok || !r.teenused.length) return;
       LT.teenused = r.teenused;
       LT.tooted = (r.tooted || []).filter(function (t) { return t.olek !== 'tulekul'; });
+      if (PARAM.toode) naitaSoovitudToode();
       if (document.getElementById('valiku-koht') && document.querySelector('#valiku-koht #tootevalik')) naitaTooted();
       else naitaTellimus();
       if (!document.getElementById('samm-andmed').hidden) naitaTooted();
@@ -698,9 +720,7 @@ if (location.hash === '#naidis') (function () {
   naitaTeenused();
   uuendaSeaded();
   if (window.LTNaidis) document.getElementById('naidise-riba').hidden = false;
-  if (PARAM.id && PARAM.t && PARAM.loobu) {
-    loobu();
-  } else if (PARAM.id && PARAM.t) {
+  if (PARAM.id && PARAM.t) {
     halda();
   } else {
     // Link vabandus- või tänukirjast: vana broneeringu nimi ja kontakt on juba täidetud, kirjas valitud aeg ka.
