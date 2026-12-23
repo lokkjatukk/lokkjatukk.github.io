@@ -20,6 +20,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -117,7 +118,7 @@ h3 { font-size: 21px; font-weight: 600; }
 .ring .ikoon { width: 26px; height: 26px; }
 
 /* Teenused */
-.teenused { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+.teenused { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 18px; }
 .teenus { background: var(--liiv); border-radius: var(--raadius); box-shadow: var(--vari); padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 12px; }
 .teenus h3 { font-size: 22px; margin: 4px 0 0; }
 .teenus p { margin: -4px 0 0; font-size: 15px; color: var(--hall); }
@@ -129,16 +130,15 @@ h3 { font-size: 21px; font-weight: 600; }
 /* Tooted */
 .tooteryhmad { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 26px; }
 .tooteryhm h3 { display: flex; align-items: center; gap: 10px; color: var(--kohv); }
-.tooteryhm ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.tooteryhm ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .toode { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--joon); border-radius: var(--raadius); padding: 12px 16px 12px 12px; }
 .toode .kes, .tooterida .kes { flex: 1; min-width: 0; line-height: 1.35; }
 .toode strong, .toode small, .tooterida strong, .tooterida small, .tooterida b { display: block; }
 .toode strong { font-size: 17px; } .toode small, .tooterida small { font-size: 14px; color: var(--hall); }
-.toode .hind { background: var(--kohv); color: var(--kreem); border-radius: 999px; padding: 4px 14px; font-weight: 700; white-space: nowrap; }
-.toode.tulekul .hind { background: var(--liiv); color: var(--hall); font-size: 14px; }
+.toode .hind { display: block; } .hinnata { font-weight: 400; font-size: 14px; }
+@media (max-width: 360px) { .toode { gap: 10px; } .toode .ring { width: 42px; height: 42px; } .toode .nupp { padding: 0 14px; } }
 .toode em, .tooterida em { display: block; font-style: normal; font-size: 14px; color: var(--kohv); }
 .toode .nupp { flex: none; }
-@media (max-width: 520px) { .toode.otsas { flex-wrap: wrap; } .toode.otsas .kes { flex: 1 1 calc(100% - 180px); } .toode.otsas .nupp { flex: 1 1 100%; } }
 .toodetenupp { margin: 26px 0 0; }
 
 /* Kuidas see käib */
@@ -269,6 +269,7 @@ h3 { font-size: 21px; font-weight: 600; }
 .kell:hover { background: var(--salvei-hele); }
 .kell[aria-pressed="true"] { background: var(--kohv); border-color: var(--kohv); color: var(--kreem); }
 .ootan { color: var(--hall); margin: 8px 0; }
+.vahetus { margin: 18px 0 0; color: var(--hall); font-size: 16px; } .vahetus a { display: inline-block; font-weight: 700; padding: 6px 0; }
 .kokkuvote { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--liiv); border-radius: 14px; padding: 14px 16px; margin-bottom: 18px; line-height: 1.45; }
 #vorm { display: grid; gap: 14px; }
 #vorm label { display: grid; gap: 6px; font-weight: 700; font-size: 15px; }
@@ -310,5 +311,11 @@ button.nupp { font-family: inherit; cursor: pointer; }
 button.nupp:disabled { opacity: .6; cursor: default; transform: none; }
 .bjalus { max-width: 760px; margin: 0 auto; padding: 0 22px 40px; font-size: 14px; color: var(--hall); }
 @media (max-width: 480px) { .samm { padding: 20px 16px; border-radius: 18px; } .samm h2 { font-size: 22px; } .broneeri { padding-top: 28px; } }
+/* Väga kitsas telefon (320 px): nupud lähevad oma reale, tekst ei jää nuppude alla. */
+@media (max-width: 360px) {
+  .logo span { font-size: 19px; } .pais .sisu { gap: 8px; }
+  .valik .lisa { flex-wrap: wrap; gap: 6px 12px; } .valik .kestus { white-space: nowrap; } .valikud { grid-template-columns: minmax(0, 1fr); }
+  .tooterida { flex-wrap: wrap; } .tooterida .ring { display: none; } .tooterida .kes { flex: 1 1 100%; } .tooterida .kogus, .lisatoode { margin-left: auto; }
+}
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .nupp { transition: none; } }
