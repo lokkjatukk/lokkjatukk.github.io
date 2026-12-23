@@ -1,8 +1,8 @@
 {
   "id": "/heli/",
-  "name": "Lokk ja Tukk: Heli",
-  "short_name": "Lokk ja Tukk",
-  "description": "Kliendid, tööajad ja hinnad ühes kohas.",
+  "name": "Heli Rembel",
+  "short_name": "Heli Rembel",
+  "description": "Kliendid, tööajad, hinnad ja tooted ühes kohas.",
   "lang": "et",
   "start_url": "./",
   "scope": "./",

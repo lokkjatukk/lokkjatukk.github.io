@@ -12,6 +12,7 @@
   --salvei-hele: #DFE3D8;  /* ikooniring */
   --hall: #6B625C;         /* vaiksem tekst */
   --joon: #E3D8C8;
+  --hele: #786D65;         /* ettevõtte nimi: väike ja hele, aga loetav (kontrast 4,8:1) */
   --serif: "Fraunces", Georgia, "Times New Roman", serif;
   --sans: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --raadius: 18px;
@@ -50,13 +51,17 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--salvei-tume); o
 .pais .sisu { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--pruun); }
 .logo img { height: 44px; width: auto; }
-.logo span { font-family: var(--serif); font-weight: 700; font-size: 24px; letter-spacing: -.2px; white-space: nowrap; }
+.logo span { font-family: var(--serif); font-weight: 700; font-size: 24px; line-height: 1.1; letter-spacing: -.2px; white-space: nowrap; }
+.logo small { display: block; font-family: var(--sans); font-size: 12px; font-weight: 400; letter-spacing: .02em; color: var(--hele); }
+.paistel { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; font-size: 17px; text-decoration: none; color: var(--kohv); white-space: nowrap; }
+.pais .menuu { margin-left: auto; }
 .menuu { display: flex; align-items: center; gap: 24px; }
 .menuu a { text-decoration: none; color: var(--pruun); font-size: 15px; font-weight: 600; }
 .menuu a:not(.nupp):hover { color: var(--kohv); }
 @media (max-width: 760px) { .menuu a:not(.nupp) { display: none; } .pais .sisu { height: 64px; } .logo img { height: 38px; } .logo span { font-size: 22px; } }
-/* Kitsal ekraanil on „Broneeri aeg“ all ribal alati olemas: päises pole seda vaja. */
-@media (max-width: 480px) { .menuu { display: none; } }
+/* Kitsal ekraanil on „Broneeri aeg“ all ribal alati olemas: päisesse jäävad nimi ja telefon. */
+@media (max-width: 760px) { .menuu { display: none; } }
+@media (max-width: 340px) { .paistel .ikoon { display: none; } .paistel { font-size: 15px; } }
 
 /* Nupud */
 .nupp {
@@ -83,6 +88,12 @@ h3 { font-size: 21px; font-weight: 600; }
 .kangelane { position: relative; overflow: hidden; padding: 76px 0 70px; }
 .kangelane::before { content: ""; position: absolute; z-index: -1; width: 620px; height: 620px; right: -160px; top: -200px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, var(--liiv), transparent 70%); }
 .kangelane .sisu { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+.kangelane h1 { margin-bottom: 4px; }
+.firma { margin: 0 0 18px; font-size: 17px; color: var(--hele); letter-spacing: .02em; }
+.suurtel { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 18px; font-size: clamp(26px, 3.4vw, 34px); font-weight: 700; line-height: 1.2; color: var(--pruun); text-decoration: none; white-space: nowrap; }
+.suurtel .ikoon { color: var(--kohv); width: 1em; height: 1em; }
+.suurtel:hover { color: var(--kohv); }
+.telefoninr { font-size: 20px; white-space: nowrap; }
 .juhatus { font-size: 19px; color: var(--hall); max-width: 32em; margin: 0 0 30px; }
 .nupurida { display: flex; flex-wrap: wrap; gap: 14px; }
 .kangelase-pilt { justify-self: center; width: min(380px, 80vw); aspect-ratio: 1; border-radius: 50%; background: var(--liiv); box-shadow: var(--vari); display: grid; place-items: center; overflow: hidden; }
@@ -114,6 +125,19 @@ h3 { font-size: 21px; font-weight: 600; }
 .teenus .kestus { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; color: var(--pruun); }
 .teenus .hind { background: var(--kohv); color: var(--kreem); border-radius: 999px; padding: 5px 16px; font-weight: 700; font-size: 17px; white-space: nowrap; }
 .markus { margin-top: 20px; font-size: 15px; color: var(--hall); }
+
+/* Tooted */
+.tooteryhmad { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 26px; }
+.tooteryhm h3 { display: flex; align-items: center; gap: 10px; color: var(--kohv); }
+.tooteryhm ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.toode { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--joon); border-radius: var(--raadius); padding: 12px 16px 12px 12px; }
+.toode .kes, .tooterida .kes { flex: 1; min-width: 0; line-height: 1.35; }
+.toode strong, .toode small, .tooterida strong, .tooterida small, .tooterida b { display: block; }
+.toode strong { font-size: 17px; } .toode small, .tooterida small { font-size: 14px; color: var(--hall); }
+.toode .hind { background: var(--kohv); color: var(--kreem); border-radius: 999px; padding: 4px 14px; font-weight: 700; white-space: nowrap; }
+.toode.tulekul .hind, .toode.otsas .hind { background: var(--liiv); color: var(--hall); font-size: 14px; }
+.toode.otsas { opacity: .75; }
+.toodetenupp { margin: 26px 0 0; }
 
 /* Kuidas see käib */
 .sammud { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: samm; }
@@ -157,7 +181,11 @@ h3 { font-size: 21px; font-weight: 600; }
 /* Jalus */
 .jalus { background: var(--pruun); color: #E9E1D6; padding: 44px 0 40px; font-size: 15px; }
 .jalus .sisu { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 26px; }
-.jalus .kiri { height: 74px; width: auto; }
+.jalus .kes { display: flex; align-items: center; gap: 18px; }
+.jalus .kes img { width: 100px; height: auto; }
+.jalus .kes strong { display: block; font-family: var(--serif); font-size: 26px; line-height: 1.15; color: var(--kreem); }
+.jalus .kes span { font-size: 14px; }
+.jalus small { color: #B9AEA5; font-size: 13px; }
 .jalus a { color: #F4EEE5; }
 .jalus .andmed { line-height: 1.7; }
 .sotsiaal { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -184,7 +212,9 @@ h3 { font-size: 21px; font-weight: 600; }
 .vkaart::after { content: ""; position: absolute; width: 280px; height: 280px; right: -100px; top: -120px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, rgba(168, 178, 157, .22), rgba(168, 178, 157, 0) 70%); pointer-events: none; }
 .vkaart .mark { width: 128px; height: auto; margin-bottom: 20px; }
 .vkaart h1 { color: var(--kreem); font-size: clamp(34px, 9vw, 44px); font-weight: 600; letter-spacing: -.5px; margin: 0; }
-.vkaart .amet { display: block; margin-top: 8px; font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: var(--salvei); font-weight: 700; }
+.vkaart .firma { display: block; margin: 6px 0 0; font-size: 14px; color: #B9AEA5; }
+.vkaart li.suur { font-family: var(--sans); font-size: 25px; font-weight: 700; }
+.vkaart .amet { display: block; margin-bottom: 8px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--salvei); font-weight: 700; }
 .vkaart .joon { width: 44px; height: 2px; background: var(--salvei); border-radius: 2px; margin: 18px 0 16px; }
 .vkaart ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .vkaart li { display: flex; align-items: center; gap: 12px; font-size: 17px; }
@@ -237,6 +267,35 @@ h3 { font-size: 21px; font-weight: 600; }
 #vorm input:focus, #vorm textarea:focus { outline: none; border-color: var(--salvei-tume); background: #fff; }
 #vorm .vaike { font-size: 14px; color: var(--hall); margin: 0; }
 #vorm .nupp { width: 100%; }
+/* Tooted broneerimisel: soovi korral, ei takista kinnitamist */
+#tootevalik { border: 2px solid var(--joon); border-radius: 16px; padding: 6px 14px 12px; margin: 4px 0 0; min-width: 0; background: var(--kreem); }
+#tootevalik legend { font-family: var(--serif); font-size: 19px; font-weight: 700; padding: 0 6px; }
+#tootevalik legend { max-width: 100%; } #tootevalik .valikuline { margin: 0; font-size: 14px; color: var(--hall); }
+#tootevalik h3 { font-family: var(--sans); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--kohv); margin: 12px 0 4px; }
+.tooterida { display: flex; align-items: center; gap: 12px; padding: 9px 0; }
+.tooterida + .tooterida { border-top: 1px solid var(--joon); }
+.tooterida .ring { width: 44px; height: 44px; margin: 0; } .tooterida .ring .ikoon { width: 22px; height: 22px; }
+.tooterida.valitud .ring { background: var(--kohv); color: var(--kreem); }
+.tooterida strong { font-size: 16px; } .tooterida b { font-size: 15px; color: var(--kohv); }
+.lisatoode, .kogus button { font: inherit; font-weight: 700; cursor: pointer; border: 2px solid var(--salvei); background: #fff; color: var(--salvei-tume); border-radius: 999px; min-height: 44px; }
+.lisatoode { padding: 0 18px; }
+.kogus { display: flex; align-items: center; gap: 4px; } .kogus button { width: 44px; padding: 0; font-size: 20px; line-height: 1; } .kogus button:disabled { opacity: .35; cursor: default; }
+.kogus output { min-width: 26px; text-align: center; font-weight: 700; font-size: 18px; }
+.summa { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--joon); font-size: 15px; }
+#halda-tooted .tellimus { margin: 0 0 18px; } .samm a[href^='tel:'] { white-space: nowrap; }
+.tellimus #tootevalik { background: #fff; margin: 0 0 14px; }
+.naidiseriba { background: #FFEFAE; color: #5A4300; border-radius: 14px; padding: 12px 16px; margin-bottom: 22px; font-size: 15px; } .naidiseriba a { color: inherit; font-weight: 700; }
+#vorm .linnuke { display: flex; align-items: center; gap: 10px; font-weight: 400; color: var(--hall); font-size: 14px; } #vorm .linnuke input { width: 22px; height: 22px; accent-color: var(--salvei-tume); flex: none; }
+
+/* Tagasiside leht */
+.tarnid { border: 0; padding: 0; margin: 0; display: flex; gap: 4px; justify-content: center; }
+#vorm .tarnid label { display: block; cursor: pointer; padding: 4px; color: #CFC3B4; position: relative; }
+#vorm .tarnid input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: pointer; }
+.tarnid .ikoon { width: min(50px, 13vw); height: min(50px, 13vw); stroke-width: 1.4; }
+#vorm .tarnid label.on { color: #C08A3E; } .tarnid label.on .ikoon { fill: #E9B868; }
+.tarnid label:focus-within { outline: 3px solid var(--salvei-tume); border-radius: 10px; }
+.hinne { text-align: center; font-weight: 700; min-height: 1.6em; margin: 0; }
+
 .peidus { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .teade { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--salvei-hele); color: var(--pruun); }
 .teade.viga { background: #F8E1DA; color: #7A2E1D; border: 1px solid #E9B9AA; }
