@@ -160,6 +160,8 @@ h3 { font-size: 21px; font-weight: 600; }
 .makseviisid { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
 .makseviisid li { background: var(--kreem); border: 1px solid var(--joon); color: var(--pruun); border-radius: 999px; padding: 6px 16px; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
 .makseviisid li:first-child { background: none; border: 0; padding-left: 0; color: var(--kohv); }
+.makseviisid.varsti { margin-top: 10px; }
+.makseviisid.varsti li:not(:first-child) { background: none; border-style: dashed; color: var(--hall); }
 
 /* Juuksur */
 .juuksur { display: grid; grid-template-columns: 180px 1fr; gap: 32px; align-items: center; }
