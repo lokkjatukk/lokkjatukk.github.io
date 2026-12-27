@@ -288,6 +288,8 @@ h3 { font-size: 21px; font-weight: 600; }
 #vorm input:focus, #vorm textarea:focus { outline: none; border-color: var(--salvei-tume); background: #fff; }
 #vorm .vaike { font-size: 14px; color: var(--hall); margin: 0; }
 #vorm .nupp { width: 100%; }
+#vorm .keeldun { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding-top: 4px; cursor: pointer; } #vorm .keeldun input { flex: none; width: 24px; height: 24px; margin: 0; padding: 0; accent-color: var(--kohv); }
+#vorm .keeldun i { display: block; font-style: normal; font-weight: 400; font-size: 14px; color: var(--hall); }
 /* Tooted broneerimisel: soovi korral, ei takista kinnitamist */
 #tootevalik { border: 2px solid var(--joon); border-radius: 16px; padding: 6px 14px 12px; margin: 4px 0 0; min-width: 0; background: var(--kreem); }
 #tootevalik legend { font-family: var(--serif); font-size: 19px; font-weight: 700; padding: 0 6px; }

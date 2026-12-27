@@ -22,7 +22,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../fondid/fondid.css">
-<link rel="stylesheet" href="../../stiil.css?v=7670fc7b">
+<link rel="stylesheet" href="../../stiil.css?v=e3e54307">
 
 </head>
 <body>
@@ -68,6 +68,7 @@
       <label><span class="lt">Note <i>(optional)</i></span><textarea name="markus" rows="3" maxlength="500"></textarea></label>
       <fieldset class="tooted" id="tootevalik" hidden></fieldset>
       <div class="peidus" aria-hidden="true"><label>Website<input name="veebileht" tabindex="-1" autocomplete="off"></label></div>
+      <label class="keeldun"><input type="checkbox" name="eiTervitusi"><span>I do not want greetings <i>Heli may sometimes send you a greeting by email or SMS, for example at holidays.</i></span></label>
       <p class="vaike"><span id="kirjade-tekst">You get the confirmation and the reminder by email</span> (<a href="../privacy/">privacy</a>).</p>
       <button class="nupp" id="kinnita" type="submit">Confirm booking</button>
     </form>
@@ -185,7 +186,7 @@ if (location.hash === '#naidis') (function () {
       valikud = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(k) };
     }
     // Kordust lubab ainult päring, mis teist korda midagi juurde ei tee. Broneeringul ja tellimusel on selleks tunnus „paring“.
-    var kordub = get || k.a === 'broneeri' || k.a === 'telli' || k.a === 'tellimus';
+    var kordub = get || k.a === 'broneeri' || k.a === 'telli' || k.a === 'tellimus' || k.a === 'loobu';
     return fetch(url, valikud).then(vastus).catch(function (err) {
       if (!kordub) throw err;
       return new Promise(function (ok) {
@@ -616,6 +617,7 @@ if (location.hash === '#naidis') (function () {
       epost: v.elements.epost.value,
       markus: v.elements.markus.value,
       veebileht: v.elements.veebileht.value,
+      eiTervitusi: v.elements.eiTervitusi.checked,
     };
     if (!olek.ainult) {
       k.teenus = olek.teenus.id;
@@ -678,6 +680,32 @@ if (location.hash === '#naidis') (function () {
 
   function aadress() {
     return '<p><a href="' + esc(LT.kaart) + '" target="_blank" rel="noopener">' + esc(LT.aadress) + '</a>' + (LT.juhis ? '<br>' + esc(LT.juhis) : '') + '</p>';
+  }
+
+  /* ---------- Tervitustest loobumine (link Heli tervituse lõpus) ---------- */
+  function loobu() {
+    var h = document.getElementById('haldus');
+    h.hidden = false;
+    document.getElementById('samm-teenus').hidden = true;
+    document.getElementById('juhatus').hidden = true;
+    panePealkiri(tk('Tervitused', 'Greetings'));
+    h.innerHTML = '<h2>' + tk('Kas sa ei soovi enam tervitusi?', 'Do you want to stop the greetings?') + '</h2><p>' +
+      tk('Heli ei saada sulle siis enam tervitusi ega teateid. Aja kinnitused ja meeldetuletused tulevad ikka.', 'Heli will not send you greetings or messages any more. You will still get booking confirmations and reminders.') + '</p>' +
+      '<div class="nupurida"><button type="button" class="nupp" id="loobun">' + tk('Ei soovi enam', 'Stop the greetings') + '</button></div>';
+    document.getElementById('loobun').onclick = function () {
+      var nupp = this;
+      nupp.disabled = true;
+      teade('');
+      api({ a: 'loobu', mark: PARAM.loobu }).then(function (r) {
+        nupp.disabled = false;
+        if (!r.ok) return teade(esc(r.viga), 'viga');
+        h.innerHTML = '<h2>' + tk('Valmis', 'Done') + '</h2><p>' + tk('Tervitusi sulle enam ei tule. Kui mõtled ümber, ütle seda Helile.', 'You will not get greetings any more. If you change your mind, tell Heli.') + '</p>' +
+          (LT.avaleht ? '<div class="nupurida"><a class="nupp vali" href="' + esc(LT.avaleht) + '">' + tk('Avalehele', 'Home page') + '</a></div>' : '');
+      }, function () {
+        nupp.disabled = false;
+        yhenduseViga('loobu');
+      });
+    };
   }
 
   /* ---------- Muuda või tühista (link kinnituskirjast) ---------- */
@@ -881,7 +909,9 @@ if (location.hash === '#naidis') (function () {
   naitaTeenused();
   uuendaSeaded();
   if (window.LTNaidis) document.getElementById('naidise-riba').hidden = false;
-  if (PARAM.id && PARAM.t) {
+  if (PARAM.loobu) {
+    loobu();
+  } else if (PARAM.id && PARAM.t) {
     halda();
   } else if (!olek.ainult) {
     // Link vabandus- või tänukirjast: vana broneeringu nimi ja kontakt on juba täidetud, kirjas valitud aeg ka.
