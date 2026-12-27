@@ -36,15 +36,6 @@ a { color: var(--kohv); }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--salvei-tume); outline-offset: 3px; border-radius: 8px; }
 .ikoon { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: inline-block; }
 
-.mustand {
-  background: repeating-linear-gradient(45deg, #fff4c2, #fff4c2 12px, #ffeaa0 12px, #ffeaa0 24px);
-  color: #5a4300;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 8px 16px;
-}
-
 .sisu { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
 
 /* Päis */
