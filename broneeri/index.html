@@ -57,6 +57,7 @@
     <div class="paevad" id="paevad"></div>
     <button type="button" class="nupp vali vaike" id="veel" hidden>Näita järgmisi päevi →</button>
     <div id="ajad" aria-live="polite"></div>
+    <p class="ootan" id="ette" hidden></p>
   </section>
   <section class="samm" id="samm-andmed" hidden>
     <h2><span class="nr" id="nr-andmed">3</span>Sinu andmed</h2>
@@ -117,7 +118,7 @@ if (location.hash === '#naidis') (function () {
   }
   window.LTNaidis = function (k) {
     var r = { ok: true };
-    if (k.a === 'seaded') r = { ok: true, teenused: teenused, tooted: tooted };
+    if (k.a === 'seaded') r = { ok: true, teenused: teenused, tooted: tooted, reeglid: { minEtteTundi: 1 } };
     if (k.a === 'ajad') r = { ok: true, paevad: paevad(), jargmine: null };
     function tellitud() {
       return (k.tooted || []).map(function (x) {
@@ -378,6 +379,14 @@ if (location.hash === '#naidis') (function () {
       '<div class="kellad">' + paev.ajad.map(function (a) {
         return '<button type="button" class="kell" data-aeg="' + a.algus + '" aria-pressed="' + (olek.aeg && olek.aeg.algus === a.algus) + '">' + esc(a.kell) + '</button>';
       }).join('') + '</div>';
+  }
+
+  /** Miks lähemaid aegu näha ei ole: reegel tuleb skriptist, seega ei saa tekst sellest erineda. */
+  function naitaEtteaeg(tunde) {
+    var el = document.getElementById('ette');
+    el.hidden = !tunde;
+    if (tunde) el.innerHTML = tk('Siin saad broneerida vähemalt ' + (tunde === 1 ? '1 tund' : esc(tunde) + ' tundi') + ' ette. Kui soovid tulla varem, helista: ',
+      'You can book here at least ' + (tunde === 1 ? '1 hour' : esc(tunde) + ' hours') + ' ahead. To come sooner, please call: ') + telLink() + '.';
   }
 
   function paevaNimi(t) {
@@ -886,6 +895,7 @@ if (location.hash === '#naidis') (function () {
       if (!r.ok || !r.teenused.length) return;
       LT.teenused = r.teenused;
       LT.tooted = r.tooted || [];
+      naitaEtteaeg(r.reeglid && r.reeglid.minEtteTundi);
       if (PARAM.toode) naitaSoovitudToode();
       document.getElementById('ainult-tooted').hidden = !LT.tooted.length || !!PARAM.id;
       document.getElementById('telli-ootan').hidden = true;
